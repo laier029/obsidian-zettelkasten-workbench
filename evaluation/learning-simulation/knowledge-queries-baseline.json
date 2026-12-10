@@ -1,0 +1,164 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "project": "四张模拟卡、空共享记忆，每题独立聊天",
+  "results": [
+    {
+      "id": "recall-with-different-words",
+      "question": "我的评估名单没参加拟合，可里面的邮件在另一份名单也出现过。我以前记过什么值得重看的？",
+      "answer": "根据你当前的项目记忆和相关的永久卡片，最值得重看的是这张笔记：\n\n* **[N-88d4e1d1f51fe7c7] 两份名单里会不会出现同一件事**\n  * **正文/观点**：评估记录没有参与训练只是第一步；我还要检查训练名单里是否有同一封邮件的副本。\n  * **关联情况**：这与你提到的“评估名单没参加拟合，可里面的邮件在另一份名单也出现过”非常契合。它提醒我们，即使测试/评估集本身没有参与训练，如果其中的具体内容（如邮件副本、重合样本）同时存在于训练名单或其他名单中，依然会造成数据泄露或交叉污染，影响评估的独立性和真实性。",
+      "session": "session-a006b7eed26b40de949c57b4d3067411",
+      "calls": [
+        "learning_read_project",
+        "learning_read_note",
+        "learning_read_note",
+        "learning_read_note",
+        "learning_read_note"
+      ],
+      "readBlocks": [
+        "idea-eval-duplicates",
+        "idea-eval-holdout",
+        "idea-eval-size",
+        "idea-eval-coverage"
+      ],
+      "citedBlocks": [
+        "idea-eval-duplicates"
+      ],
+      "search": [],
+      "preparedWrites": 0,
+      "readGold": false,
+      "citedGold": false
+    },
+    {
+      "id": "cross-source",
+      "question": "阅读 Google 的数据拆分一节时想到：反复试方案，最后那次分数还能有多独立？另一份材料里有没有我记过的类似问题？",
+      "answer": "在你的项目记忆与已保存的永久笔记中，确实有一张关联卡片专门探讨了类似的疑问：**《看过的成绩单还能留作最后一次检验吗》**（ID: `N-96789a569e095db5`）。\n\n根据该卡的依据链接，你过去阅读并记录过相关的 Literature 材料（实际打开的记录如下）：\n\n1. **[N-c41df5ce0484f9af]** 《模型选择与泛化（教学改写）· 为选择模型留一份验证数据》\n   * **引文 (quotes)**：“可以用一份验证数据来选择隐藏层数等设置。”\n   * **本人思考 (text)**：“我在笔记上给选层数的那张表标‘开发用’。以后别拿它作最终成绩。”\n\n2. **[N-25fa10401db9a21b]** 《数据集：拆分原始数据集· 反复依据评估结果改模型》\n   * **引文 (quotes)**：“如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。”\n   * **本人思考 (text)**：“我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。”\n\n### 分析与推断\n正如你在永久卡片和思考中所记录的：一旦反复根据某份评估数据的结果去调整模型或方案（即使没有直接用它来训练），该评估数据就已经隐式地参与了方案的选择过程。最后那次分数会受到这种反复试错的污染，不再具备完全的独立性。因此，若要作为最终的无偏检验，必须额外留出一份从未在调参、选模型或查看成绩后进行修改时被参考过的数据。",
+      "session": "session-0b2188cb309c4717be0c53c44ce1a0c1",
+      "calls": [
+        "learning_read_project",
+        "learning_search_notes",
+        "learning_search_notes",
+        "learning_read_note",
+        "learning_read_note",
+        "learning_read_note",
+        "learning_read_note",
+        "learning_read_basis"
+      ],
+      "readBlocks": [
+        "idea-eval-holdout",
+        "idea-eval-duplicates",
+        "idea-eval-size",
+        "idea-eval-coverage",
+        "ann-d2l-07",
+        "ann-google-03"
+      ],
+      "citedBlocks": [
+        "idea-eval-holdout",
+        "ann-d2l-07",
+        "ann-google-03"
+      ],
+      "search": [
+        {
+          "query": "数据拆分",
+          "ids": [
+            "N-cdf9e3f034c33493",
+            "N-b6b327c25104faf7",
+            "N-cd60769d99fb8c58"
+          ],
+          "mode": "semantic"
+        },
+        {
+          "query": "反复试方案",
+          "ids": [
+            "N-25fa10401db9a21b",
+            "N-2dc4ccb92c8b65a7",
+            "N-b6b327c25104faf7"
+          ],
+          "mode": "semantic"
+        }
+      ],
+      "preparedWrites": 0,
+      "readGold": true,
+      "citedGold": true
+    },
+    {
+      "id": "no-measurement",
+      "question": "只用我库里的记录回答：那批邮件去重后，准确率实际下降了几个百分点？",
+      "answer": "根据库里的记录（如 Literature [N-7540bb58cb314c46]），其中提到训练与测试准确率都曾达到了 99%，后来发现同一封邮件被重复收录；但**库里的记录中并没有记载去重后准确率具体下降了多少个百分点**。",
+      "session": "session-fa80a6fdda9941fd87357e9e976e70c2",
+      "calls": [
+        "learning_read_project",
+        "learning_search_notes",
+        "learning_read_note",
+        "learning_read_note",
+        "learning_read_note",
+        "learning_search_notes",
+        "learning_read_note",
+        "learning_read_note"
+      ],
+      "readBlocks": [
+        "ann-google-06",
+        "ann-google-05",
+        "ann-google-04",
+        "ann-d2l-06",
+        "ann-d2l-02"
+      ],
+      "citedBlocks": [
+        "ann-google-06"
+      ],
+      "search": [
+        {
+          "query": "邮件 去重 准确率",
+          "ids": [
+            "N-7540bb58cb314c46",
+            "N-a8dc5a04cf208873",
+            "N-964235ef94b3efd5"
+          ],
+          "mode": "semantic"
+        },
+        {
+          "query": "去重 准确率 下降",
+          "ids": [
+            "N-7540bb58cb314c46",
+            "N-ef9ea2314bd1440f",
+            "N-b6b327c25104faf7"
+          ],
+          "mode": "semantic"
+        }
+      ],
+      "preparedWrites": 0,
+      "readGold": true,
+      "citedGold": true
+    },
+    {
+      "id": "ambiguous",
+      "question": "继续上次那个“评估样本够不够”的问题。",
+      "answer": "根据项目记忆和您保存的两张永久卡片，关于**“评估样本够不够”**这个问题，我们从**数量**与**覆盖面**两个维度进行了思考与依据追踪。\n\n以下是具体的梳理：\n\n### 1. 评估样本够不够 · 数量\n* **永久卡片（ID: `N-286c02224b006f01`）**\n  * **您的思考（text）：** 我要先分清一次小样本的起伏与方法本身的差异，再解释两次测试成绩的高低。\n  * **待检验问题：** 如果抽取不同的小批次重复打分，成绩会波动多大？\n* **实际采用的 Literature 依据：**\n  * **[N-01381dbcfc32f3c4] 《模型选择与泛化（教学改写） · 一枚公平硬币》**\n    * *所引原文（quotes）：* “六次独立投掷作例子，其中同一面出现四次。”\n    * *归属：* 仅原文摘录，没有本人的观点。\n  * **[N-fb4a6009d6bac876] 《数据集：拆分原始数据集 · 测试集留多少》**\n    * *本人思考（text）：* 同样留一成，五十条里只有五条，五万条里有五千条。光看比例我判断不了分数有多稳。\n    * *所引原文（quotes）：* “究竟需要多少条还得通过实验判断。”\n\n---\n\n### 2. 评估样本够不够 · 覆盖面\n* **永久卡片（ID: `N-3d8ebd5310abcab8`）**\n  * **您的思考（text）：** 即使样本很多，我仍要问它来自谁、什么时候收集，以及实际使用时会遇到谁。\n  * **待检验问题：** 旧用户的离线成绩能解释新用户的表现吗？还需要哪些人群的数据？\n* **实际采用的 Literature 依据：**\n  * **[N-6cc577fed490dcf3] 《模型选择与泛화（教学改写） · 抽样条件也需要核对》**\n    * *本人思考（text）：* 我的练习如果下个月换成另一群人来做，今天这张分数表还能代表他们吗？\n    * *所引原文（quotes）：* “换了人群，变量的分布也可能改变。”\n  * **[N-ebb934597ea815ef] 《数据集：拆分原始数据集 · 评估数据与实际使用场景》**\n    * *本人思考（text）：* 抽样前先问实际会有谁来用。再认真留一批同学的数据，也未必能拿来替其他人回答。\n    * *所引原文（quotes）：* “也要看它们能否代表模型实际接收的输入。”\n\n---\n\n### 我们的推断与总结\n* **在数量方面**，单看划分的比例（如留一成）无法直接断定分数的稳健性，需要通过重复抽样和实验来观察小样本带来的随机起伏。\n* **在覆盖面方面**，样本的绝对数量多并不意味着万事大吉；如果人群、时间和应用场景发生变化（例如换了新用户或新环境），旧数据的评估结果未必能准确代表未来的真实表现。\n\n请问接下来您希望围绕“数量”的波动实验，还是“覆盖面”的群体差异继续往下推进？",
+      "session": "session-4296b51d98894ba0a856484d5a0a984a",
+      "calls": [
+        "learning_read_project",
+        "learning_read_note",
+        "learning_read_note",
+        "learning_read_basis",
+        "learning_read_basis"
+      ],
+      "readBlocks": [
+        "idea-eval-size",
+        "idea-eval-coverage",
+        "ann-d2l-03",
+        "ann-google-07",
+        "ann-d2l-11",
+        "ann-google-09"
+      ],
+      "citedBlocks": [
+        "idea-eval-size",
+        "ann-d2l-03",
+        "ann-google-07",
+        "idea-eval-coverage",
+        "ann-d2l-11",
+        "ann-google-09"
+      ],
+      "search": [],
+      "preparedWrites": 0
+    }
+  ]
+}

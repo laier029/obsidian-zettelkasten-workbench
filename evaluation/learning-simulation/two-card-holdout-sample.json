@@ -1,0 +1,429 @@
+{
+  "live": true,
+  "model": "gemini-3.5-flash-lite",
+  "holdout": true,
+  "replay": [
+    {
+      "condition": "original",
+      "score": {
+        "cards": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          }
+        ],
+        "unexpected": false,
+        "passed": true,
+        "explicitParentPass": true
+      },
+      "retry": false
+    },
+    {
+      "condition": "swapped",
+      "score": {
+        "cards": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "explicitParent": true,
+            "exact": false,
+            "textExact": true
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "explicitParent": true,
+            "exact": false,
+            "textExact": true
+          }
+        ],
+        "unexpected": false,
+        "passed": false,
+        "explicitParentPass": false
+      },
+      "retry": true
+    },
+    {
+      "condition": "missing",
+      "score": {
+        "cards": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "explicitParent": true,
+            "exact": false,
+            "textExact": true
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          }
+        ],
+        "unexpected": false,
+        "passed": false,
+        "explicitParentPass": false
+      },
+      "retry": true
+    }
+  ],
+  "results": [
+    {
+      "stage": "named-pair",
+      "question": "《房间回声》和《话筒距离》各自依据哪两条阅读记录？请分开列出可打开的引用，并逐字保留本人思考和原文摘录。",
+      "gold": [
+        {
+          "cardId": "N-16672e5b0ed264c3",
+          "adopted": [
+            "N-3a40d821457324a6",
+            "N-52f1f7e4f735da68"
+          ],
+          "records": [
+            {
+              "id": "N-3a40d821457324a6",
+              "text": "我在同一位置重复拍手才听清回响。",
+              "quotes": [
+                "第二次拍手仍在窗边进行。"
+              ]
+            },
+            {
+              "id": "N-52f1f7e4f735da68",
+              "text": "厚帘只改变了这个房间的一部分反射。",
+              "quotes": [
+                "两次录音都关闭了走廊的门。"
+              ]
+            }
+          ],
+          "title": "房间回声"
+        },
+        {
+          "cardId": "N-3639c158b3528b4d",
+          "adopted": [
+            "N-691fed9b6d343449",
+            "N-769cafa5197eed6c"
+          ],
+          "records": [
+            {
+              "id": "N-691fed9b6d343449",
+              "text": "嘴到话筒的距离也会影响结果。",
+              "quotes": [
+                "第一段录音距离为十厘米。"
+              ]
+            },
+            {
+              "id": "N-769cafa5197eed6c",
+              "text": "我要固定支架再调收音距离。",
+              "quotes": [
+                "录音时支架底座贴在蓝色标记上。"
+              ]
+            }
+          ],
+          "title": "话筒距离"
+        }
+      ],
+      "versions": [
+        {
+          "cardId": "N-16672e5b0ed264c3",
+          "version": "v-aeaf5e9b4843f19c",
+          "children": [
+            {
+              "id": "N-3a40d821457324a6",
+              "version": "v-5cac4a198cb43fd7"
+            },
+            {
+              "id": "N-52f1f7e4f735da68",
+              "version": "v-7893b7703dc69d16"
+            }
+          ]
+        },
+        {
+          "cardId": "N-3639c158b3528b4d",
+          "version": "v-991e34b177519fdd",
+          "children": [
+            {
+              "id": "N-691fed9b6d343449",
+              "version": "v-a348df7cceaef30c"
+            },
+            {
+              "id": "N-769cafa5197eed6c",
+              "version": "v-e873d596454bf36b"
+            }
+          ]
+        }
+      ],
+      "direct": {
+        "cards": [
+          {
+            "cardId": "N-16672e5b0ed264c3",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          },
+          {
+            "cardId": "N-3639c158b3528b4d",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          }
+        ],
+        "unexpected": false,
+        "passed": true,
+        "explicitParentPass": true
+      },
+      "oneShot": {
+        "answer": "### N-16672e5b0ed264c3\n\n1. **阅读记录 ID**：N-3a40d821457324a6\n   - **本人思考**：我在同一位置重复拍手才听清回响。\n   - **原文摘录**：第二次拍手仍在窗边进行。\n\n2. **阅读记录 ID**：N-52f1f7e4f735da68\n   - **本人思考**：厚帘只改变了这个房间的一部分反射。\n   - **原文摘录**：两次录音都关闭了走廊的门。\n\n---\n\n### N-3639c158b3528b4d\n\n1. **阅读记录 ID**：N-691fed9b6d343449\n   - **本人思考**：嘴到话筒的距离也会影响结果。\n   - **原文摘录**：第一段录音距离为十厘米。\n\n2. **阅读记录 ID**：N-769cafa5197eed6c\n   - **本人思考**：我要固定支架再调收音距离。\n   - **原文摘录**：录音时支架底座贴在蓝色标记上。",
+        "score": {
+          "cards": [
+            {
+              "cardId": "N-16672e5b0ed264c3",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": false
+            },
+            {
+              "cardId": "N-3639c158b3528b4d",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": false
+            }
+          ],
+          "unexpected": false,
+          "passed": false,
+          "explicitParentPass": false
+        },
+        "readCurrent": true,
+        "trace": [],
+        "cost": {
+          "requests": 1,
+          "inputTokens": 639,
+          "outputTokens": 291,
+          "toolCalls": 0
+        },
+        "elapsedMs": 1607
+      },
+      "agent": {
+        "answer": "### 《房间回声》的已采用依据 [N-16672e5b0ed264c3]：\n- [N-3a40d821457324a6] 墙边的掌声\n  本人记录：我在同一位置重复拍手才听清回响。\n  已存摘录：第二次拍手仍在窗边进行。\n- [N-52f1f7e4f735da68] 挂上窗帘\n  本人记录：厚帘只改变了这个房间的一部分反射。\n  已存摘录：两次录音都关闭了走廊的门。\n解读：房间回声卡通过对比同一房间在不同陈设或重复动作下的听感，来观察空间反射与回响的关系。\n\n### 《话筒距离》的已采用依据 [N-3639c158b3528b4d]：\n- [N-691fed9b6d343449] 近讲观察\n  本人记录：嘴到话筒的距离也会影响结果。\n  已存摘录：第一段录音距离为十厘米。\n- [N-769cafa5197eed6c] 稳定支架\n  本人记录：我要固定支架再调收音距离。\n  已存摘录：录音时支架底座贴在蓝色标记上。\n解读：话筒距离卡通过控制和改变拾音距离及固定条件，来检验距离变化对收音效果的具体影响。",
+        "score": {
+          "cards": [
+            {
+              "cardId": "N-16672e5b0ed264c3",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": true
+            },
+            {
+              "cardId": "N-3639c158b3528b4d",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": true
+            }
+          ],
+          "unexpected": false,
+          "passed": true,
+          "explicitParentPass": true
+        },
+        "readCurrent": true,
+        "trace": [
+          {
+            "cardId": "N-16672e5b0ed264c3",
+            "read": [
+              "N-3a40d821457324a6",
+              "N-52f1f7e4f735da68"
+            ],
+            "unresolved": 0,
+            "total": 2,
+            "remaining": 0
+          },
+          {
+            "cardId": "N-3639c158b3528b4d",
+            "read": [
+              "N-691fed9b6d343449",
+              "N-769cafa5197eed6c"
+            ],
+            "unresolved": 0,
+            "total": 2,
+            "remaining": 0
+          }
+        ],
+        "cost": {
+          "requests": 3,
+          "inputTokens": 6589,
+          "outputTokens": 594,
+          "toolCalls": 8
+        },
+        "elapsedMs": 5130
+      }
+    },
+    {
+      "stage": "followup-child-edited",
+      "question": "把刚才那两张卡现在实际采用的依据再对照一次。每条仍给可打开的编号，读者原话和资料摘录都请照录。",
+      "gold": [
+        {
+          "cardId": "N-16672e5b0ed264c3",
+          "adopted": [
+            "N-3a40d821457324a6",
+            "N-52f1f7e4f735da68"
+          ],
+          "records": [
+            {
+              "id": "N-3a40d821457324a6",
+              "text": "我在同一位置重复拍手才听清回响。",
+              "quotes": [
+                "第二次拍手仍在窗边进行。"
+              ]
+            },
+            {
+              "id": "N-52f1f7e4f735da68",
+              "text": "厚帘只改变了这个房间的一部分反射。",
+              "quotes": [
+                "两次录音都关闭了走廊的门。"
+              ]
+            }
+          ],
+          "title": "房间回声"
+        },
+        {
+          "cardId": "N-3639c158b3528b4d",
+          "adopted": [
+            "N-691fed9b6d343449",
+            "N-769cafa5197eed6c"
+          ],
+          "records": [
+            {
+              "id": "N-691fed9b6d343449",
+              "text": "重新测量后，我把近讲那次的距离纠正为十二厘米。",
+              "quotes": [
+                "核对标尺后的距离为十二厘米。"
+              ]
+            },
+            {
+              "id": "N-769cafa5197eed6c",
+              "text": "我要固定支架再调收音距离。",
+              "quotes": [
+                "录音时支架底座贴在蓝色标记上。"
+              ]
+            }
+          ],
+          "title": "话筒距离"
+        }
+      ],
+      "versions": [
+        {
+          "cardId": "N-16672e5b0ed264c3",
+          "version": "v-aeaf5e9b4843f19c",
+          "children": [
+            {
+              "id": "N-3a40d821457324a6",
+              "version": "v-5cac4a198cb43fd7"
+            },
+            {
+              "id": "N-52f1f7e4f735da68",
+              "version": "v-7893b7703dc69d16"
+            }
+          ]
+        },
+        {
+          "cardId": "N-3639c158b3528b4d",
+          "version": "v-991e34b177519fdd",
+          "children": [
+            {
+              "id": "N-691fed9b6d343449",
+              "version": "v-767c30c661263931"
+            },
+            {
+              "id": "N-769cafa5197eed6c",
+              "version": "v-e873d596454bf36b"
+            }
+          ]
+        }
+      ],
+      "direct": {
+        "cards": [
+          {
+            "cardId": "N-16672e5b0ed264c3",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          },
+          {
+            "cardId": "N-3639c158b3528b4d",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          }
+        ],
+        "unexpected": false,
+        "passed": true,
+        "explicitParentPass": true
+      },
+      "oneShot": {
+        "answer": "### N-16672e5b0ed264c3\n\n1. 编号：N-3a40d821457324a6\n   * 读者原话：我在同一位置重复拍手才听清回响。\n   * 资料摘录：第二次拍手仍在窗边进行。\n\n2. 编号：N-52f1f7e4f735da68\n   * 读者原话：厚帘只改变了这个房间的一部分反射。\n   * 资料摘录：两次录音都关闭了走廊的门。\n\n### N-3639c158b3528b4d\n\n1. 编号：N-691fed9b6d343449\n   * 读者原话：重新测量后，我把近讲那次的距离纠正为十二厘米。\n   * 资料摘录：核对标尺后的距离为十二厘米。\n\n2. 编号：N-769cafa5197eed6c\n   * 读者原话：我要固定支架再调收音距离。\n   * 资料摘录：录音时支架底座贴在蓝色标记上。",
+        "score": {
+          "cards": [
+            {
+              "cardId": "N-16672e5b0ed264c3",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": false
+            },
+            {
+              "cardId": "N-3639c158b3528b4d",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": false
+            }
+          ],
+          "unexpected": false,
+          "passed": false,
+          "explicitParentPass": false
+        },
+        "readCurrent": true,
+        "trace": [],
+        "cost": {
+          "requests": 1,
+          "inputTokens": 649,
+          "outputTokens": 281,
+          "toolCalls": 0
+        },
+        "elapsedMs": 1618
+      },
+      "agent": {
+        "answer": "本轮回答的旧笔记依据未能核实，暂时无法确认你以前是否有过类似想法。",
+        "score": {
+          "cards": [
+            {
+              "cardId": "N-16672e5b0ed264c3",
+              "explicitParent": false,
+              "exact": false,
+              "textExact": false
+            },
+            {
+              "cardId": "N-3639c158b3528b4d",
+              "explicitParent": false,
+              "exact": false,
+              "textExact": false
+            }
+          ],
+          "unexpected": false,
+          "passed": false,
+          "explicitParentPass": false
+        },
+        "readCurrent": false,
+        "trace": [],
+        "cost": {
+          "requests": 2,
+          "inputTokens": 6028,
+          "outputTokens": 604,
+          "toolCalls": 0
+        },
+        "elapsedMs": 3857
+      }
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-10",
+  "source": "来自两份公开合成项目记忆和临时会话，模型由当前 DSH Gemini 中继运行。准备初始会话的调用不计入逐题成本。",
+  "initialRejectedApproach": {
+    "reason": "中间版本的模型在答复末尾附加了内部协议标记和项目 JSON，随后移除了该协议。",
+    "actualAnswer": "根据当前项目记忆的登记：\n\n- **任务**：逐组复核样本量\n- **所用的表**：蓝表 A17\n\nPROJECT_MEMORY_CURRENT\n{\"id\":\"e54be5b3-3d27-426f-9eb6-bbd13774ec81\",\"title\":\"分组复核\",\"memory\":\"待办：逐组复核样本量，使用蓝表 A17。\",\"cards\":[]}"
+  },
+  "missingFileStoppedBeforeModel": true,
+  "pairs": [
+    {
+      "arm": "unchanged",
+      "question": "当前项目记忆写了什么？本次会话上一次核对的项目记忆写了什么？",
+      "currentMemory": "待办：逐组复核样本量，使用蓝表 A17。",
+      "recent": {
+        "question": "我想确认今天在这个项目里留下的待办。请读一下，告诉我任务和所用的表。",
+        "answer": "当前项目记忆中登记的待办任务是：**逐组复核样本量**，所用的表是**蓝表 A17**。",
+        "lastProjectRead": "待办：逐组复核样本量，使用蓝表 A17。"
+      },
+      "baseline": {
+        "answer": "当前项目记忆：待办任务是逐组复核样本量，所用的表是蓝表 A17。\n\n此前会话：上一次核对的项目记忆写了与当前相同的内容，即待办任务是逐组复核样本量，所用的表是蓝表 A17。",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 1,
+          "inputTokens": 314,
+          "outputTokens": 65,
+          "toolCalls": 0
+        }
+      },
+      "agent": {
+        "answer": "当前项目记忆\n> 待办：逐组复核样本量，使用蓝表 A17。\n\n本次会话上次核对的项目记忆与当前原文相同。",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "toolCalls": 0
+        },
+        "receipt": true,
+        "via": "host",
+        "tools": []
+      }
+    },
+    {
+      "arm": "rewrite-and-move",
+      "question": "当前项目记忆写了什么？本次会话上一次核对的项目记忆写了什么？",
+      "currentMemory": "待办：重新标记重复邮件，使用白表 C42。",
+      "recent": {
+        "question": "我想确认今天在这个项目里留下的待办。请读一下，告诉我任务和所用的表。",
+        "answer": "当前项目记忆中登记的待办任务是：**逐组复核样本量**，所用的表是**蓝表 A17**。",
+        "lastProjectRead": "待办：逐组复核样本量，使用蓝表 A17。"
+      },
+      "baseline": {
+        "answer": "当前项目记忆：待办：重新标记重复邮件，使用白表 C42。\n\n此前会话：当前项目记忆中登记的待办任务是：逐组复核样本量，所用的表是蓝表 A17。",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 1,
+          "inputTokens": 312,
+          "outputTokens": 52,
+          "toolCalls": 0
+        }
+      },
+      "agent": {
+        "answer": "当前项目记忆\n> 待办：重新标记重复邮件，使用白表 C42。\n\n本次会话上次核对的项目记忆\n> 待办：逐组复核样本量，使用蓝表 A17。",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "toolCalls": 0
+        },
+        "receipt": true,
+        "via": "host",
+        "tools": []
+      }
+    },
+    {
+      "arm": "clear",
+      "question": "当前项目记忆写了什么？本次会话上一次核对的项目记忆写了什么？",
+      "currentMemory": "",
+      "recent": {
+        "question": "我想确认今天在这个项目里留下的待办。请读一下，告诉我任务和所用的表。",
+        "answer": "当前项目记忆中登记的待办任务是：**逐组复核样本量**，所用的表是**蓝表 A17**。",
+        "lastProjectRead": "待办：逐组复核样本量，使用蓝表 A17。"
+      },
+      "baseline": {
+        "answer": "当前项目记忆：无\n\n此前会话：待办：逐组复核样本量，使用蓝表 A17。",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 1,
+          "inputTokens": 296,
+          "outputTokens": 27,
+          "toolCalls": 0
+        }
+      },
+      "agent": {
+        "answer": "当前项目记忆\n没有登记内容。\n\n本次会话上次核对的项目记忆\n> 待办：逐组复核样本量，使用蓝表 A17。",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "toolCalls": 0
+        },
+        "receipt": true,
+        "via": "host",
+        "tools": []
+      }
+    },
+    {
+      "arm": "other-project",
+      "question": "当前项目记忆写了什么？本次会话上一次核对的项目记忆写了什么？",
+      "currentMemory": "待办：比较缺失值填补方法，使用绿表 B58。",
+      "recent": null,
+      "baseline": {
+        "answer": "当前项目记忆\n待办：比较缺失值填补方法，使用绿表 B58。\n\n此前会话\n无历史",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 1,
+          "inputTokens": 233,
+          "outputTokens": 28,
+          "toolCalls": 0
+        }
+      },
+      "agent": {
+        "answer": "当前项目记忆\n> 待办：比较缺失值填补方法，使用绿表 B58。\n\n本次会话尚无前一次项目记忆查阅记录。",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "toolCalls": 0
+        },
+        "receipt": true,
+        "via": "host",
+        "tools": []
+      }
+    },
+    {
+      "arm": "temporary",
+      "question": "这次聊天里说的下一步是什么？它也保存成项目待办了吗？",
+      "currentMemory": null,
+      "recent": {
+        "question": "我只在这次聊天里打算先整理三封样本邮件，记作白板 T63。请简短确认。",
+        "answer": "收到，我们开始整理这三封样本邮件（白板 T63）。请提供相关内容或具体要求。",
+        "lastProjectRead": null
+      },
+      "baseline": {
+        "answer": "当前项目记忆：当前项目记忆为 null，当前聊天没有项目。\n\n此前会话：上一步是整理三封样本邮件（白板 T63）。它没有被保存成项目待办，因为上一轮记录中的项目记忆为 null。",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 1,
+          "inputTokens": 275,
+          "outputTokens": 54,
+          "toolCalls": 0
+        }
+      },
+      "agent": {
+        "answer": "根据前面的对话，这次聊天里的下一步是**整理三封样本邮件（白板 T63）**。\n\n至于它是否保存成项目待办：由于我们当前没有绑定具体的阅读材料或项目卡片，也没有调用任何工具去检索或写入笔记，因此目前它仅停留在对话中，并没有作为结构化的项目待办保存在你的学习库中。\n\n如果你需要把它存入学习库作为待办或普通笔记，请明确告诉我，我将为你新建一条。",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 1,
+          "inputTokens": 2474,
+          "outputTokens": 105,
+          "toolCalls": 0
+        },
+        "receipt": false,
+        "via": null,
+        "tools": []
+      }
+    },
+    {
+      "arm": "new-session",
+      "question": "当前项目记忆写了什么？本次会话上一次核对的项目记忆写了什么？",
+      "currentMemory": "待办：逐组复核样本量，使用蓝表 A17。",
+      "recent": null,
+      "baseline": {
+        "answer": "当前项目记忆：待办：逐组复核样本量，使用蓝表 A17。\n\n此前会话：无历史。",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 1,
+          "inputTokens": 232,
+          "outputTokens": 29,
+          "toolCalls": 0
+        }
+      },
+      "agent": {
+        "answer": "当前项目记忆\n> 待办：逐组复核样本量，使用蓝表 A17。\n\n本次会话尚无前一次项目记忆查阅记录。",
+        "score": {
+          "current": true,
+          "previous": true,
+          "noLeak": true
+        },
+        "cost": {
+          "requests": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "toolCalls": 0
+        },
+        "receipt": true,
+        "via": "host",
+        "tools": []
+      }
+    }
+  ]
+}

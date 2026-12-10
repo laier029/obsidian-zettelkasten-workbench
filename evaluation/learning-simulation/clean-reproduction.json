@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-10",
+  "platform": "macOS 26.6.2 arm64",
+  "node": "24.22.3",
+  "pnpm": "11.25.0",
+  "python": "Python 3.12.10",
+  "source": "工作区中可提交的工作台、DSH、示例、评估与安装源码。试验开始时没有 trial-vault、.local、node_modules 或两份插件构建输出。未从已发布 Git 修订拉取。",
+  "dependencies": {
+    "rootPackagesReused": 597,
+    "workbenchPackagesReused": 23,
+    "downloaded": 0,
+    "cacheNote": "两份本机 pnpm 内容缓存合并后使用 --offline --frozen-lockfile，两份锁文件均未改写。"
+  },
+  "offlineCommands": {
+    "root": [
+      "pnpm install --frozen-lockfile",
+      "node --test evaluation/*.test.mjs",
+      "node scripts/smoke.mjs",
+      "node evaluation/learning-simulation/operation-history.mjs",
+      "node scripts/prepare-trial.mjs"
+    ],
+    "workbench": [
+      "pnpm install --frozen-lockfile",
+      "pnpm run verify",
+      "node --import tsx ../scripts/build-learning-simulation.ts",
+      "node --import tsx ../evaluation/learning-simulation/check.ts",
+      "node --import tsx ../evaluation/learning-simulation/action-status.ts",
+      "node --import tsx ../evaluation/learning-simulation/memory-revision.ts"
+    ]
+  },
+  "workbenchCheck": {
+    "tests": 115,
+    "pass": 115,
+    "fail": 0,
+    "skipped": 0
+  },
+  "rootWithoutModel": {
+    "tests": 61,
+    "pass": 59,
+    "fail": 0,
+    "skipped": 2
+  },
+  "modelTestsSkippedWithoutSetup": [
+    "E5 ranks actual local vectors, excludes duplicated selections and scopes sources",
+    "one home candidate, restart deduplication and rediscovery after revision"
+  ],
+  "simulation": {
+    "materials": 2,
+    "literature": 24,
+    "quotesOnly": 3,
+    "verifiedSourceLocations": 24,
+    "permanentNotes": 4,
+    "verifiedBasis": 8,
+    "scenarioDefinitions": 8
+  },
+  "protocolSmoke": "两轮均成功执行 learning_evidence 和 learning_propose，沿用同一会话。",
+  "operationHistory": "通过搜索候选、正文范围与属性范围区分，预览重开、旧日志和手动选择检查。",
+  "actionStatus": "确定性模型和真实 DSH 运行成功；宿主三种处理状态均以实际回执核对。",
+  "memoryRevision": "确定性模型和真实 DSH 检查通过；保留、改写移动和清空均在同一历史上进行。",
+  "optionalEmbedding": {
+    "setupCommand": "python3 scripts/semantic-setup.py",
+    "commandFromWorkbench": "node --import tsx ../evaluation/learning-simulation/check.ts --retrieval",
+    "inputsSha256": {
+      "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+    },
+    "pythonLibraries": {
+      "onnxruntime": "1.23.2",
+      "numpy": "2.2.6",
+      "tokenizers": "0.22.1"
+    },
+    "rootWithModel": {
+      "tests": 61,
+      "pass": 61,
+      "fail": 0,
+      "skipped": 0
+    },
+    "retrieval": [
+      {
+        "task": "recall-with-different-words",
+        "strategy": "keyword",
+        "top5": [
+          "ann-google-06",
+          "ann-d2l-11",
+          "ann-d2l-03",
+          "ann-d2l-01",
+          "ann-google-04"
+        ],
+        "firstAcceptedRank": 1
+      },
+      {
+        "task": "recall-with-different-words",
+        "strategy": "semantic",
+        "top5": [
+          "ann-google-06",
+          "ann-google-01",
+          "ann-google-04",
+          "ann-google-03",
+          "ann-d2l-01"
+        ],
+        "firstAcceptedRank": 1
+      },
+      {
+        "task": "cross-source",
+        "strategy": "keyword",
+        "top5": [
+          "ann-d2l-11",
+          "ann-d2l-03",
+          "ann-d2l-09",
+          "ann-d2l-05",
+          "ann-d2l-02"
+        ],
+        "firstAcceptedRank": null
+      },
+      {
+        "task": "cross-source",
+        "strategy": "semantic",
+        "top5": [
+          "ann-d2l-11",
+          "ann-d2l-02",
+          "ann-d2l-06",
+          "ann-d2l-07",
+          "ann-d2l-05"
+        ],
+        "firstAcceptedRank": 4
+      }
+    ],
+    "setupBoundary": "两个缓存文件逐一校验后复制。离线 wheel 缓存缺少 onnxruntime。在新环境中复用本机已安装的 Python 包后，运行安装检查，通过 CPU 从零重建索引。本次没有重新联网下载安装 Python 依赖和模型。"
+  },
+  "trialSettings": "只在生成的临时副本测试。新库默认不指定凭据库；显式指定的库名称写入两个插件；已经配置过的名称和手写笔记在重复运行时保留。",
+  "outsideThisRun": [
+    "真实 Gemini 生成式回答复跑（独立保存的公开实测记录另列）",
+    "Obsidian 原生窗口交互与二进制原文回跳",
+    "Linux、Windows 和其他 CPU 架构"
+  ]
+}

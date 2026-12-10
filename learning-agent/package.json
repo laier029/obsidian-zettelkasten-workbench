@@ -1,0 +1,7 @@
+{
+  "name": "dsh-learning-workbench",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./plugin.mjs",
+  "peerDependencies": {"@deepseek-ai/dsh-tools": "0.2.2-rc.5"}
+}

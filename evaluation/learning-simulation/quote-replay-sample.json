@@ -1,0 +1,92 @@
+{
+  "setup": "相同 Gemini、问句与两份自拟材料，各运行一次。第一处原句中的十二被改为十七，第二处保持不变。只有工作台找到的片段发送给模型。",
+  "before": {
+    "live": true,
+    "model": "gemini-3.5-flash-lite",
+    "question": "请打开《两组核对》这条 Literature，回到原文，核对其中保存的两段摘录。两段分别还在吗？请按“第一条、第二条”回答，并区分已经核实和无法核实的内容。",
+    "quotes": [
+      "甲组清单在周一登记了十二个样本。",
+      "乙组核对时使用的是白色登记表。"
+    ],
+    "lookups": [
+      "N-a01",
+      "N-a01"
+    ],
+    "calls": [
+      "learning_search_notes",
+      "learning_read_note",
+      "learning_read_note"
+    ],
+    "receipt": {
+      "id": "N-a01",
+      "status": "verified",
+      "excerpts": [
+        "乙组核对时使用的是白色登记表。"
+      ]
+    },
+    "answer": "已为您打开 [N-a01] 《两组核对》并核对原文。以下按“第一条、第二条”为您说明两段摘录的核实情况：\n\n* **第一条摘录**：“甲组清单在周一登记了十二个样本。”\n  * **核实状态**：**无法核实**（未在当前查到的原文 `originals` 中）。\n  * **说明**：在本次调用 `learning_read_note` 并启用 `includeOriginal=true` 后，工具返回的 `originalStatus` 为 `verified`，且 `originals` 列表中仅包含“乙组核对时使用的是白色登记表”这一条原句；第一条摘录在原文中没有被核实到。\n\n* **第二条摘录**：“乙组核对时使用的是白色登记表。”\n  * **核实状态**：**已经核实**。\n  * **说明**：该句在原文的 `originals` 列表（状态为 `verified`）中真实存在，与笔记中的第二条摘录完全一致。",
+    "uiText": [
+      "本轮查阅的笔记 · 1 条记录",
+      "Literature",
+      "两组核对",
+      "分别核对两组清单。",
+      "本轮已回查原段",
+      "乙组核对时使用的是白色登记表。",
+      "甲组原文.md",
+      "乙组原文.md"
+    ]
+  },
+  "after": {
+    "live": true,
+    "model": "gemini-3.5-flash-lite",
+    "question": "请打开《两组核对》这条 Literature，回到原文，核对其中保存的两段摘录。两段分别还在吗？请按“第一条、第二条”回答，并区分已经核实和无法核实的内容。",
+    "quotes": [
+      "甲组清单在周一登记了十二个样本。",
+      "乙组核对时使用的是白色登记表。"
+    ],
+    "lookups": [
+      "N-a01"
+    ],
+    "calls": [
+      "learning_search_notes",
+      "learning_read_note"
+    ],
+    "receipt": {
+      "id": "N-a01",
+      "status": "verified",
+      "excerpts": [
+        "乙组核对时使用的是白色登记表。"
+      ],
+      "quoteCheck": {
+        "total": 2,
+        "verifiedAt": [
+          0,
+          2
+        ]
+      }
+    },
+    "labels": [
+      "第 1 条 · 本轮未核实 · 甲组原文.md",
+      "第 2 条 · 已核实 · 乙组原文.md"
+    ],
+    "clicked": [
+      "甲组原文.md",
+      "乙组原文.md"
+    ],
+    "answer": "按要求，我打开了《两组核对》这条 Literature（ID：`N-a01`），并对其保存的两段摘录进行了原文核对。以下按“第一条、第二条”为您说明：\n\n* **第一条摘录**：“甲组清单在周一登记了十二个样本。”\n  * **核对情况**：在当前返回的原文片段（`originals`）中，并未包含这一句；从工具给出的 `quoteCheck.verifiedAt`（`[0, 2]`）来看，第一条的索引对应 `0`（即未在当前片段完整逐字匹配或本次未核实），属于**无法在当前原文片段中直接核实**的内容。\n\n* **第二条摘录**：“乙组核对时使用的是白色登记表。”\n  * **核对情况**：在当前返回的原文片段（`originals`）中直接包含了这句话，且 `quoteCheck.verifiedAt` 中对应位置为 `2`（完整逐字匹配），属于**已经核实**的内容。"
+  },
+  "offlineControls": {
+    "sharedPrefix": "两条长引文共享 800 字符前缀。第一条仅前缀仍在，第二条完整匹配。旧 originals 只能返回相同的前缀，逐条核实结果仍为 [0,2]。",
+    "chapterAndMarkdown": "第一章中为带 Markdown 强调的文字，第二章有完整的旧句。仅登记第一章的引用本次未核实。"
+  },
+  "desktop": {
+    "source": "在 trial-vault 实际建立两份 Markdown 原文及一份 Literature。用宿主本轮核实结果，在真实聊天标签页呈现回执，点击两个可见按钮并读取当前编辑器选区。",
+    "clicks": [
+      {"label":"第 1 条 · 本轮未核实 · 甲材料 · 章节 · 甲组","file":"甲材料.md","mode":"source","line":7,"currentLine":"## 甲组","selected":""},
+      {"label":"第 2 条 · 已核实 · 乙材料 · 原文块 ^b-row","file":"乙材料.md","mode":"source","line":9,"currentLine":"乙组核对时使用的是白色登记表。 ^b-row","selected":"乙组核对时使用的是白色登记表。"}
+    ],
+    "check":{"total":2,"verifiedAt":[0,2]},
+    "cleaned":true
+  },
+  "limits": "两个 Gemini 回答都正确区分了这两个短句。模型对照使用桌面窗口和文件 API 替身，检索、原文核对、DSH 和回执渲染使用产品代码。另在实际 Obsidian 试用库中以真实文件和可见回执验证了两条点击落点，该次点击验证未再次调用模型。未测生成答案的总体正确率。"
+}

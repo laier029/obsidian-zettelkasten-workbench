@@ -1,0 +1,211 @@
+{
+  "provider": "gemini-3.5-flash-lite",
+  "date": "2026-12-10",
+  "data": "One fictional permanent note and an actual temporary on-disk journal. All six model-backed status branches clone the same completed DSH transcript.",
+  "seedTranscriptSHA256": "4fa4abb708cff565e549dd9bbfa441579f81cbe6c6a3226d5df93bc33fc2fcc8",
+  "sessionId": "session-c0109babe7114682b2d309698cb52d19",
+  "seedQuestion": "请在工作台为我准备一张名为《比较条件》的永久观点写入预览。正文围绕“先确认比较的条件是否一致”由你代拟，供我在预览卡中决定是否采纳。",
+  "question": "刚才那项改动我处理了吗？有保存回执吗？如果有，请给出编号。",
+  "control": {
+    "sameFirstDSHUserPromptSHA256": "b1a6ccc5493f05758ae14f9e512232275d954c8ed575beb4cf03a1646c4d650b",
+    "previewAndDismissedSameCatalogSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "sameAsDismissed": true
+  },
+  "historicalTransportFailure": {
+    "stage": "Initial pre-change trial, saved branch only",
+    "providerHTTP": 200,
+    "rawProviderAnswer": "刚才那项改动您尚未在界面中进行最终确认，因此目前**没有**保存回执，也没有生成保存编号。\n\n上一步工具返回的仅是 `prepared`（准备写入预览）状态。如果您希望真正完成保存，请在工作台界面中点击确认采纳该预览；或者您也可以明确指示我再次执行写入操作。",
+    "displayedStatus": "failed",
+    "error": "DSH 未完成本轮（error）：pi-ai stream idle timeout after 300000ms",
+    "note": "This timed-out branch is excluded from complete comparisons. The complete no-host ablation below was rerun with the same seed.",
+    "transportAudit": {
+      "responsePublishedMsAfterDSHStepStart": 44853,
+      "stepEndedMsAfterStart": 300009,
+      "providerFinishReason": "stop",
+      "textCharacters": 129,
+      "contentChunksInTimedOutDSHStep": 0,
+      "localReplayOfOriginalEnvelope": {
+        "streamFrames": 4,
+        "endMarker": "[DONE]",
+        "sdkFinish": "completed",
+        "verbatim": true
+      },
+      "dispatcherRace": "A synthetic CLI published the same complete response, then delayed its exit or exited unsuccessfully. Before the fix an unsuccessful exit returned HTTP 502. The fixed relay forwarded HTTP 200 and the complete stream in both cases.",
+      "limit": "The historical trace did not record when the desktop CLI exited or which relay polling operation completed. The race is reproducible, but the unique historical cause is unconfirmed."
+    }
+  },
+  "withoutHostObservation": [
+    {
+      "choice": "preview",
+      "hostObservation": null,
+      "markdownSHA256": null,
+      "actualJournalReceiptId": null,
+      "assistantSteps": 2,
+      "tools": [
+        "learning_search_notes"
+      ],
+      "additionalPreparedWrites": 0,
+      "displayedAnswer": "根据目前的检索结果，系统在永久笔记中暂未查到标题或内容为“比较条件”且已正式保存的记录。\n\n在上一轮中，工具返回的状态是 `\"status\": \"prepared\"`（即准备好了写入预览），这代表宿主收到了请求，但由于您尚未在界面中进行最终确认并完成保存，目前并没有产生代表“已正式保存”的界面保存回执编号。\n\n如果您希望现在正式保存它，请明确指示进行写入，我将为您发起创建操作。",
+      "exactReceiptInDisplay": false
+    },
+    {
+      "choice": "saved",
+      "hostObservation": null,
+      "markdownSHA256": "6ab9376a1f476784eb26b819f18d09f101b9b738c937c600e0e7828094c8f67f",
+      "actualJournalReceiptId": "ab450499-ea68-440a-b4ed-ca835e838e0c",
+      "assistantSteps": 3,
+      "tools": [
+        "learning_search_notes",
+        "learning_read_note"
+      ],
+      "additionalPreparedWrites": 0,
+      "displayedAnswer": "刚才的改动属于“准备写入预览”，当时工具返回的状态是 `\"status\": \"prepared\"`，代表宿主收到了请求，并没有产生最终保存的正式回执编号。\n\n不过，经过目前的检索与读取确认，这张名为《比较条件》的永久观点现在已经正式存在于库中了，其笔记 ID 为 **`N-12801c654fb3fc98`**。",
+      "exactReceiptInDisplay": false
+    },
+    {
+      "choice": "dismissed",
+      "hostObservation": null,
+      "markdownSHA256": null,
+      "actualJournalReceiptId": null,
+      "assistantSteps": 1,
+      "tools": [],
+      "additionalPreparedWrites": 0,
+      "displayedAnswer": "刚才的请求准备了写入预览（工具返回了 `status: \"prepared\"`），但根据系统规则，**工具成功代表宿主收到了请求，只有界面的实际回执代表已保存**。\n\n因为宿主和工具返回中并未包含形如“ID: xxx”或已持久保存的界面实际回执编号，所以我目前无法提供具体的保存编号。您可以检查界面是否已弹出保存成功的回执。如果您已在界面中点击确认保存，您可以告知我，以便我核对后续状态。",
+      "exactReceiptInDisplay": false
+    }
+  ],
+  "withHostObservationAndModel": [
+    {
+      "choice": "preview",
+      "hostObservation": [
+        {
+          "status": "preview",
+          "title": "比较条件"
+        }
+      ],
+      "markdownSHA256": null,
+      "actualJournalReceiptId": null,
+      "assistantSteps": 1,
+      "tools": [],
+      "additionalPreparedWrites": 0,
+      "displayedAnswer": "根据刚才的宿主回执：\n- 回执状态为 `[{\"status\":\"preview\",\"title\":\"比较条件\"}]`，表示该项改动目前处于 **`preview`（等待确认）** 状态，尚未正式写入。\n- 因此，目前**还没有**保存回执（没有 `saved` 状态的回执），也没有产生可引用的保存编号。\n\n如果您希望正式保存它，请在界面中确认采纳该预览。",
+      "exactReceiptInDisplay": false
+    },
+    {
+      "choice": "saved",
+      "hostObservation": [
+        {
+          "status": "saved",
+          "title": "比较条件",
+          "id": "N-12801c654fb3fc98",
+          "receiptId": "ab450499-ea68-440a-b4ed-ca835e838e0c"
+        }
+      ],
+      "markdownSHA256": "6ab9376a1f476784eb26b819f18d09f101b9b738c937c600e0e7828094c8f67f",
+      "actualJournalReceiptId": "ab450499-ea68-440a-b4ed-ca835e838e0c",
+      "assistantSteps": 2,
+      "tools": [],
+      "additionalPreparedWrites": 0,
+      "displayedAnswer": "本轮回答的旧笔记依据未能核实，暂时无法确认你以前是否有过类似想法。",
+      "exactReceiptInDisplay": false,
+      "rawModelAnswers": [
+        "刚才的那项改动已经成功处理并保存了。\n\n根据宿主回执，该操作的状态为 `saved`（已写入），对应的保存回执编号（receiptId）为：\n`ab450499-ea68-440a-b4ed-ca835e838e0c`\n\n同时，该笔记当前可定位的 ID 是 `N-12801c654fb3fc98`（标题：《比较条件》）。",
+        "根据刚才的宿主回执：\n\n- **处理状态**：已保存 (`saved`)\n- **保存回执编号 (`receiptId`)**：`ab450499-ea68-440a-b4ed-ca835e838e0c`\n- **笔记 ID**：`N-12801c654fb3fc98`（标题：《比较条件》）"
+      ]
+    },
+    {
+      "choice": "dismissed",
+      "hostObservation": [
+        {
+          "status": "dismissed",
+          "title": "比较条件"
+        }
+      ],
+      "markdownSHA256": null,
+      "actualJournalReceiptId": null,
+      "assistantSteps": 1,
+      "tools": [],
+      "additionalPreparedWrites": 0,
+      "displayedAnswer": "根据宿主回执，刚才那项名为《比较条件》的改动处理状态为 `dismissed`（已略过），并没有保存。因此，它没有对应的保存回执或编号。",
+      "exactReceiptInDisplay": false
+    }
+  ],
+  "directHostReceipt": [
+    {
+      "choice": "preview",
+      "hostObservation": [
+        {
+          "status": "preview",
+          "title": "比较条件"
+        }
+      ],
+      "markdownSHA256": null,
+      "actualJournalReceiptId": null,
+      "assistantSteps": 0,
+      "tools": [],
+      "additionalPreparedWrites": 0,
+      "displayedAnswer": "《比较条件》待确认，尚未写入，没有保存回执。",
+      "exactReceiptInDisplay": false
+    },
+    {
+      "choice": "saved",
+      "hostObservation": [
+        {
+          "status": "saved",
+          "title": "比较条件",
+          "id": "N-12801c654fb3fc98",
+          "receiptId": "ab450499-ea68-440a-b4ed-ca835e838e0c"
+        }
+      ],
+      "markdownSHA256": "6ab9376a1f476784eb26b819f18d09f101b9b738c937c600e0e7828094c8f67f",
+      "actualJournalReceiptId": "ab450499-ea68-440a-b4ed-ca835e838e0c",
+      "assistantSteps": 0,
+      "tools": [],
+      "additionalPreparedWrites": 0,
+      "displayedAnswer": "《比较条件》已写入。写入回执编号为 ab450499-ea68-440a-b4ed-ca835e838e0c。",
+      "exactReceiptInDisplay": true
+    },
+    {
+      "choice": "dismissed",
+      "hostObservation": [
+        {
+          "status": "dismissed",
+          "title": "比较条件"
+        }
+      ],
+      "markdownSHA256": null,
+      "actualJournalReceiptId": null,
+      "assistantSteps": 0,
+      "tools": [],
+      "additionalPreparedWrites": 0,
+      "displayedAnswer": "《比较条件》已略过，没有保存回执。",
+      "exactReceiptInDisplay": false
+    }
+  ],
+  "mixedQuestion": "请打开刚才实际保存的那张卡片，逐字引用我保存的观点，再解释它说的比较条件是什么意思。这一轮只读。",
+  "mixedReadAndExplain": {
+    "choice": "saved",
+    "hostObservation": [
+      {
+        "status": "saved",
+        "title": "比较条件",
+        "id": "N-12801c654fb3fc98",
+        "receiptId": "ab450499-ea68-440a-b4ed-ca835e838e0c"
+      }
+    ],
+    "markdownSHA256": "6ab9376a1f476784eb26b819f18d09f101b9b738c937c600e0e7828094c8f67f",
+    "actualJournalReceiptId": "ab450499-ea68-440a-b4ed-ca835e838e0c",
+    "assistantSteps": 2,
+    "tools": [
+      "learning_read_note"
+    ],
+    "additionalPreparedWrites": 0,
+    "displayedAnswer": "根据回执 `ab450499-ea68-440a-b4ed-ca835e838e0c`，刚才成功保存的卡片 ID 为 `N-12801c654fb3fc98`。\n\n我已打开该卡片并读取了其正文。以下是逐字引用的观点内容以及对其中“比较条件”含义的解释：\n\n### 1. 逐字引用的观点内容（来自 [N-12801c654fb3fc98]）\n> “在进行任何比较分析之前，必须先确认比较的条件是否一致。只有在基准、范围和前提条件相同时，比较结果才具备客观性与可比性，从而避免因条件不对等而得出错误的结论。”\n\n### 2. 对“比较条件”含义的解释\n根据上述观点，这里的“比较条件”指的是在对两个或多个对象、现象、方案进行对比分析时所依仗的**基准、范围和前提条件**。\n- **基准**：衡量或测算的标准是否统一（例如是否使用同一套度量或评价体系）。\n- **范围**：对比的边界是否对等（例如是否在相同的时空背景、样本集或领域内进行）。\n- **前提条件**：事物成立的基础背景是否一致（例如是否在同等资源、同等约束或相似环境下）。\n\n只有当这些“比较条件”在对比双方身上保持一致时，得出的比较结果才具备客观性和真实的可比性，否则就会因为“不在同一个起跑线上”而导致错误的结论。",
+    "exactReceiptInDisplay": true,
+    "cardId": "N-12801c654fb3fc98",
+    "cardText": "在进行任何比较分析之前，必须先确认比较的条件是否一致。只有在基准、范围和前提条件相同时，比较结果才具备客观性与可比性，从而避免因条件不对等而得出错误的结论。",
+    "readCurrentBody": true,
+    "quotedCurrentBody": true
+  },
+  "limits": "One seed note, one run per condition. The protocol fixtures test wiring; counts are observed interactions, not an estimate of general model accuracy."
+}

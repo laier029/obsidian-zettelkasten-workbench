@@ -1,0 +1,3 @@
+# Additional trusted DSH plugins for the standalone chat.
+# Paths in "name" can be absolute module paths, or installed package names.
+[]

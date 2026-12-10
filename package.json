@@ -1,0 +1,16 @@
+{
+  "name": "obsidian-learning-agent-trial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:trial": "node scripts/prepare-trial.mjs",
+    "test": "node --test evaluation/*.test.mjs",
+    "evaluate": "node evaluation/run.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-sdk-client": "0.2.2-rc.5",
+    "@deepseek-ai/dsh": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "dsh-learning-workbench": "file:./learning-agent"
+  }
+}

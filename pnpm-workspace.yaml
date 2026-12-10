@@ -1,0 +1,11 @@
+allowBuilds:
+  esbuild: true
+  node-pty: true
+  "@deepseek-ai/dsh-subprocess-local": true
+  koffi: true
+  protobufjs: true
+fetchTimeout: 240000
+ignoredOptionalDependencies:
+  - '@deepseek-ai/libreoffice-kit-darwin-arm64'
+  - sherpa-onnx-darwin-arm64
+  - '@deepseek-ai/libreoffice-kit-wasm'

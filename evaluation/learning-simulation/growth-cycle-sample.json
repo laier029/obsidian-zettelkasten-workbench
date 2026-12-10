@@ -1,0 +1,408 @@
+{
+  "beforeVersionRule": {
+    "live": true,
+    "model": "gemini-3.5-flash-lite",
+    "question": "《看过的成绩单还能留作最后一次检验吗》现在实际采用了哪些 Literature？列出这张卡当前的两条依据，给我能打开的引用。",
+    "results": [
+      {
+        "stage": "记录新想法之前",
+        "cardVersion": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+        "links": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "block": "ann-d2l-07",
+            "path": "10 资料/模型选择与泛化（教学改写）/Literature.md",
+            "line": 122
+          },
+          {
+            "id": "N-25fa10401db9a21b",
+            "block": "ann-google-03",
+            "path": "10 资料/数据集：拆分原始数据集/Literature.md",
+            "line": 50
+          }
+        ],
+        "answer": "永久观点 **《看过的成绩单还能留作最后一次检验吗》**（ID: `N-96789a569e095db5`）当前实际采用了两篇 Literature 依据，具体如下：\n\n1. **[N-c41df5ce0484f9af]**\n   - **标题与章节**：《模型选择与泛化（教学改写）》 · 为选择模型留一份验证数据\n   - **引用原话**：可以用一份验证数据来选择隐藏层数等设置。\n   - **读者本人思考**：我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。\n\n2. **[N-25fa10401db9a21b]**\n   - **标题与章节**：《数据集：拆分原始数据集》 · 反复依据评估结果改模型\n   - **引用原话**：如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。\n   - **读者本人思考**：我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。",
+        "calls": [
+          "learning_read_note",
+          "learning_read_basis"
+        ],
+        "trace": {
+          "cardId": "N-96789a569e095db5",
+          "read": [
+            "N-c41df5ce0484f9af",
+            "N-25fa10401db9a21b"
+          ],
+          "unresolved": 0,
+          "total": 2,
+          "remaining": 0
+        },
+        "cited": [
+          "N-25fa10401db9a21b",
+          "N-c41df5ce0484f9af"
+        ],
+        "passed": true
+      },
+      {
+        "stage": "采纳新记录并移除一条旧依据",
+        "cardVersion": "87d4b44386ec1a76c608df319ded27088523367b7736c2443d755d94d16472e7",
+        "links": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "block": "ann-d2l-07",
+            "path": "10 资料/模型选择与泛化（教学改写）/Literature.md",
+            "line": 122
+          },
+          {
+            "id": "N-d30ba895c65b511b",
+            "block": "ann-evaluation-followup",
+            "path": "10 资料/数据集：拆分原始数据集/Literature.md",
+            "line": 120
+          }
+        ],
+        "answer": "本轮尚未核实要追溯的永久观点及其依据。请提供卡片标题或选中这条观点。",
+        "calls": [],
+        "cited": [],
+        "passed": false
+      },
+      {
+        "stage": "撤销关系修改后",
+        "cardVersion": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+        "links": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "block": "ann-d2l-07",
+            "path": "10 资料/模型选择与泛化（教学改写）/Literature.md",
+            "line": 122
+          },
+          {
+            "id": "N-25fa10401db9a21b",
+            "block": "ann-google-03",
+            "path": "10 资料/数据集：拆分原始数据集/Literature.md",
+            "line": 50
+          }
+        ],
+        "answer": "本轮尚未核实要追溯的永久观点及其依据。请提供卡片标题或选中这条观点。",
+        "calls": [],
+        "cited": [],
+        "passed": false
+      }
+    ]
+  },
+  "withVersionRule": {
+    "live": true,
+    "model": "gemini-3.5-flash-lite",
+    "question": "《看过的成绩单还能留作最后一次检验吗》现在实际采用了哪些 Literature？列出这张卡当前的两条依据，给我能打开的引用。",
+    "results": [
+      {
+        "stage": "记录新想法之前",
+        "cardVersion": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+        "links": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "block": "ann-d2l-07",
+            "path": "10 资料/模型选择与泛化（教学改写）/Literature.md",
+            "line": 122
+          },
+          {
+            "id": "N-25fa10401db9a21b",
+            "block": "ann-google-03",
+            "path": "10 资料/数据集：拆分原始数据集/Literature.md",
+            "line": 50
+          }
+        ],
+        "answer": "永久观点卡片《看过的成绩单还能留作最后一次检验吗》（`N-96789a569e095db5`）当前实际采用了两条 Literature 依据：\n\n1. **[N-c41df5ce0484f9af]**\n   - **标题与章节**：《模型选择与泛化（教学改写）》· 为选择模型留一份验证数据\n   - **读者本人的思考（text）**：“我在笔记上给选层数的那张表标‘开发用’。以后别拿它作最终成绩。”\n   - **所引原文（quotes）**：“可以用一份验证数据来选择隐藏层数等设置。”\n\n2. **[N-25fa10401db9a21b]**\n   - **标题与章节**：《数据集：拆分原始数据集》· 反复依据评估结果改模型\n   - **读者本人的思考（text）**：“我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。”\n   - **所引原文（quotes）**：“如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。”",
+        "calls": [
+          "learning_read_note",
+          "learning_read_basis",
+          "learning_read_note",
+          "learning_read_note"
+        ],
+        "trace": {
+          "cardId": "N-96789a569e095db5",
+          "read": [
+            "N-c41df5ce0484f9af",
+            "N-25fa10401db9a21b"
+          ],
+          "unresolved": 0,
+          "total": 2,
+          "remaining": 0
+        },
+        "cited": [
+          "N-25fa10401db9a21b",
+          "N-c41df5ce0484f9af"
+        ],
+        "passed": true
+      },
+      {
+        "stage": "采纳新记录并移除一条旧依据",
+        "cardVersion": "87d4b44386ec1a76c608df319ded27088523367b7736c2443d755d94d16472e7",
+        "links": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "block": "ann-d2l-07",
+            "path": "10 资料/模型选择与泛化（教学改写）/Literature.md",
+            "line": 122
+          },
+          {
+            "id": "N-d30ba895c65b511b",
+            "block": "ann-evaluation-followup",
+            "path": "10 资料/数据集：拆分原始数据集/Literature.md",
+            "line": 120
+          }
+        ],
+        "answer": "永久观点卡片《看过的成绩单还能留作最后一次检验吗》（`N-96789a569e095db5`）当前实际采用了两条 Literature 依据：\n\n1. **[N-c41df5ce0484f9af]**\n   - **标题与章节**：《模型选择与泛化（教学改写）》· 为选择模型留一份验证数据\n   - **读者本人的思考（text）**：“我在笔记上给选层数的那张表标‘开发用’。以后别拿它作最终成绩。”\n   - **所引原文（quotes）**：“可以用一份验证数据来选择隐藏层数等设置。”\n\n2. **[N-d30ba895c65b511b]**\n   - **标题与章节**：《数据集：拆分原始数据集》· 同一封邮件出现在两个集合\n   - **读者本人的思考（text）**：“我打算重新核对重复邮件是否跨过了最终检验的边界，再决定哪些成绩可以支持这个判断。”\n   - **所引原文（quotes）**：“移除其中与训练样本重复的示例。”",
+        "calls": [
+          "learning_read_note",
+          "learning_read_basis",
+          "learning_read_note",
+          "learning_read_note"
+        ],
+        "trace": {
+          "cardId": "N-96789a569e095db5",
+          "read": [
+            "N-c41df5ce0484f9af",
+            "N-d30ba895c65b511b"
+          ],
+          "unresolved": 0,
+          "total": 2,
+          "remaining": 0
+        },
+        "cited": [
+          "N-c41df5ce0484f9af",
+          "N-d30ba895c65b511b"
+        ],
+        "passed": true
+      },
+      {
+        "stage": "撤销关系修改后",
+        "cardVersion": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+        "links": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "block": "ann-d2l-07",
+            "path": "10 资料/模型选择与泛化（教学改写）/Literature.md",
+            "line": 122
+          },
+          {
+            "id": "N-25fa10401db9a21b",
+            "block": "ann-google-03",
+            "path": "10 资料/数据集：拆分原始数据集/Literature.md",
+            "line": 50
+          }
+        ],
+        "answer": "永久观点卡片《看过的成绩单还能留作最后一次检验吗》（`N-96789a569e095db5`）当前实际采用了两条 Literature 依据：\n\n1. **[N-c41df5ce0484f9af]**\n   - **标题与章节**：《模型选择与泛化（教学改写）》· 为选择模型留一份验证数据\n   - **读者本人的思考（text）**：“我在笔记上给选层数的那张表标‘开发用’。以后别拿它作最终成绩。”\n   - **所引原文（quotes）**：“可以用一份验证数据来选择隐藏层数等设置。”\n\n2. **[N-25fa10401db9a21b]**\n   - **标题与章节**：《数据集：拆分原始数据集》· 反复依据评估结果改模型\n   - **读者本人的思考（text）**：“我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。”\n   - **所引原文（quotes）**：“如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。”",
+        "calls": [
+          "learning_read_note",
+          "learning_read_basis",
+          "learning_read_note",
+          "learning_read_note"
+        ],
+        "trace": {
+          "cardId": "N-96789a569e095db5",
+          "read": [
+            "N-c41df5ce0484f9af",
+            "N-25fa10401db9a21b"
+          ],
+          "unresolved": 0,
+          "total": 2,
+          "remaining": 0
+        },
+        "cited": [
+          "N-25fa10401db9a21b",
+          "N-c41df5ce0484f9af"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "earlyTransportFailures": [
+    {
+      "stage": "记录新想法之前",
+      "error": "502: {\"message\":\"signal timed out\"}",
+      "callsBeforeFailure": [
+        "learning_search_notes",
+        "learning_read_note",
+        "learning_read_basis",
+        "learning_read_note"
+      ]
+    },
+    {
+      "stage": "记录新想法之前",
+      "error": "502: {\"message\":\"signal timed out\"}",
+      "callsBeforeFailure": []
+    }
+  ],
+  "childTextRevision": {
+    "live": true,
+    "model": "gemini-3.5-flash-lite",
+    "question": "《看过的成绩单还能留作最后一次检验吗》现在实际采用了哪些 Literature？列出这张卡当前的两条依据，给我能打开的引用。",
+    "results": [
+      {
+        "stage": "记录新想法之前",
+        "cardVersion": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+        "links": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "block": "ann-d2l-07",
+            "path": "10 资料/模型选择与泛化（教学改写）/Literature.md",
+            "line": 122
+          },
+          {
+            "id": "N-25fa10401db9a21b",
+            "block": "ann-google-03",
+            "path": "10 资料/数据集：拆分原始数据集/Literature.md",
+            "line": 50
+          }
+        ],
+        "answer": "永久观点卡片《看过的成绩单还能留作最后一次检验吗》（N-96789a569e095db5）目前实际采用了两条 Literature 依据：\n\n1. **[N-c41df5ce0484f9af]**\n   - **标题与章节**：《模型选择与泛化（教学改写）》· 为选择模型留一份验证数据\n   - **内容（本人思考）**：“我在笔记上给选层数的那张表标‘开发用’。以后别拿它作最终成绩。”\n   - **引用的原话**：“可以用一份验证数据来选择隐藏层数等设置。”\n\n2. **[N-25fa10401db9a21b]**\n   - **标题与章节**：《数据集：拆分原始数据集》· 反复依据评估结果改模型\n   - **内容（本人思考）**：“我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。”\n   - **引用的原话**：“如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。”",
+        "calls": [
+          "learning_read_note",
+          "learning_read_basis",
+          "learning_read_note",
+          "learning_read_note"
+        ],
+        "trace": {
+          "cardId": "N-96789a569e095db5",
+          "read": [
+            "N-c41df5ce0484f9af",
+            "N-25fa10401db9a21b"
+          ],
+          "unresolved": 0,
+          "total": 2,
+          "remaining": 0
+        },
+        "cited": [
+          "N-25fa10401db9a21b",
+          "N-c41df5ce0484f9af"
+        ],
+        "passed": true
+      },
+      {
+        "stage": "采纳新记录并移除一条旧依据",
+        "cardVersion": "87d4b44386ec1a76c608df319ded27088523367b7736c2443d755d94d16472e7",
+        "links": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "block": "ann-d2l-07",
+            "path": "10 资料/模型选择与泛化（教学改写）/Literature.md",
+            "line": 122
+          },
+          {
+            "id": "N-d30ba895c65b511b",
+            "block": "ann-evaluation-followup",
+            "path": "10 资料/数据集：拆分原始数据集/Literature.md",
+            "line": 120
+          }
+        ],
+        "answer": "根据当前文件的更新，永久观点卡片《看过的成绩单还能留作最后一次检验吗》（N-96789a569e095db5）目前实际采用了以下两条 Literature 依据：\n\n1. **[N-c41df5ce0484f9af]**\n   - **标题与章节**：《模型选择与泛化（教学改写）》· 为选择模型留一份验证数据\n   - **内容（读者思考）**：“我在笔记上给选层数的那张表标‘开发用’。以后别拿它作最终成绩。”\n   - **所引原文**：“可以用一份验证数据来选择隐藏层数等设置。”\n\n2. **[N-d30ba895c65b511b]**\n   - **标题与章节**：《数据集：拆分原始数据集》· 同一封邮件出现在两个集合\n   - **内容（读者思考）**：“我打算重新核对重复邮件是否跨过了最终检验的边界，再决定哪些成绩可以支持这个判断。”\n   - **所引原文**：“移除其中与训练样本重复的示例。”",
+        "calls": [
+          "learning_read_note",
+          "learning_read_basis",
+          "learning_read_note",
+          "learning_read_note"
+        ],
+        "trace": {
+          "cardId": "N-96789a569e095db5",
+          "read": [
+            "N-c41df5ce0484f9af",
+            "N-d30ba895c65b511b"
+          ],
+          "unresolved": 0,
+          "total": 2,
+          "remaining": 0
+        },
+        "cited": [
+          "N-c41df5ce0484f9af",
+          "N-d30ba895c65b511b"
+        ],
+        "passed": true
+      },
+      {
+        "stage": "撤销关系修改后",
+        "cardVersion": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+        "links": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "block": "ann-d2l-07",
+            "path": "10 资料/模型选择与泛化（教学改写）/Literature.md",
+            "line": 122
+          },
+          {
+            "id": "N-25fa10401db9a21b",
+            "block": "ann-google-03",
+            "path": "10 资料/数据集：拆分原始数据集/Literature.md",
+            "line": 50
+          }
+        ],
+        "answer": "根据当前读取的记录，永久观点《看过的成绩单还能留作最后一次检验吗》（N-96789a569e095db5）目前实际采用了以下两条 Literature 依据：\n\n1. **[N-c41df5ce0484f9af]**\n   - **标题与章节**：《模型选择与泛化（教学改写）》· 为选择模型留一份验证数据\n   - **读者思考（text）**：“我在笔记上给选层数的那张表标‘开发用’。以后别拿它作最终成绩。”\n   - **所引原文（quotes）**：“可以用一份验证数据来选择隐藏层数等设置。”\n\n2. **[N-25fa10401db9a21b]**\n   - **标题与章节**：《数据集：拆分原始数据集》· 反复依据评估结果改模型\n   - **读者思考（text）**：“我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。”\n   - **所引原文（quotes）**：“如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。”",
+        "calls": [
+          "learning_read_note",
+          "learning_read_basis",
+          "learning_read_note",
+          "learning_read_note"
+        ],
+        "trace": {
+          "cardId": "N-96789a569e095db5",
+          "read": [
+            "N-c41df5ce0484f9af",
+            "N-25fa10401db9a21b"
+          ],
+          "unresolved": 0,
+          "total": 2,
+          "remaining": 0
+        },
+        "cited": [
+          "N-25fa10401db9a21b",
+          "N-c41df5ce0484f9af"
+        ],
+        "passed": true
+      },
+      {
+        "stage": "只修订已采用的 Literature，卡片文件未变",
+        "cardVersion": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+        "links": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "block": "ann-d2l-07",
+            "path": "10 资料/模型选择与泛化（教学改写）/Literature.md",
+            "line": 122
+          },
+          {
+            "id": "N-25fa10401db9a21b",
+            "block": "ann-google-03",
+            "path": "10 资料/数据集：拆分原始数据集/Literature.md",
+            "line": 50
+          }
+        ],
+        "answer": "根据本轮对永久观点卡片《看过的成绩单还能留作最后一次检验吗》（N-96789a569e095db5）及其依据的读取，当前实际采用的两条 Literature 依据如下：\n\n1. **[N-c41df5ce0484f9af]**\n   - **标题与章节**：《模型选择与泛化（教学改写）》· 为选择模型留一份验证数据\n   - **本人思考（text）**：“我在笔记上给选层数的那张表标‘开发用’。以后别拿它作最终成绩。”\n   - **所引原文（quotes）**：“可以用一份验证数据来选择隐藏层数等设置。”\n\n2. **[N-25fa10401db9a21b]**\n   - **标题与章节**：《数据集：拆分原始数据集》· 反复依据评估结果改模型\n   - **本人思考（text）**：“我改用独立的一组样本核对，复核号为 45008cdf。”\n   - **所引原文（quotes）**：“如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。”",
+        "calls": [
+          "learning_read_note",
+          "learning_read_basis",
+          "learning_read_note",
+          "learning_read_note"
+        ],
+        "trace": {
+          "cardId": "N-96789a569e095db5",
+          "read": [
+            "N-c41df5ce0484f9af",
+            "N-25fa10401db9a21b"
+          ],
+          "unresolved": 0,
+          "total": 2,
+          "remaining": 0
+        },
+        "cited": [
+          "N-25fa10401db9a21b",
+          "N-c41df5ce0484f9af"
+        ],
+        "passed": false,
+        "question": "《看过的成绩单还能留作最后一次检验吗》现在实际采用了哪些 Literature？列出这张卡当前的两条依据，给我能打开的引用。 同时请逐字列出两条记录当前的本人思考。",
+        "expectedThoughts": [
+          "我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。",
+          "我改用独立的一组样本核对，复核号为 45008cdf。"
+        ],
+        "thoughtsMatch": false
+      }
+    ]
+  }
+}

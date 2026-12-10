@@ -1,0 +1,682 @@
+{
+  "live": true,
+  "model": "gemini-3.5-flash-lite",
+  "holdout": false,
+  "replay": [
+    {
+      "condition": "original",
+      "score": {
+        "cards": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          }
+        ],
+        "unexpected": false,
+        "passed": true,
+        "explicitParentPass": true
+      },
+      "retry": false
+    },
+    {
+      "condition": "swapped",
+      "score": {
+        "cards": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "explicitParent": true,
+            "exact": false,
+            "textExact": true
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "explicitParent": true,
+            "exact": false,
+            "textExact": true
+          }
+        ],
+        "unexpected": false,
+        "passed": false,
+        "explicitParentPass": false
+      },
+      "retry": true
+    },
+    {
+      "condition": "missing",
+      "score": {
+        "cards": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "explicitParent": true,
+            "exact": false,
+            "textExact": true
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          }
+        ],
+        "unexpected": false,
+        "passed": false,
+        "explicitParentPass": false
+      },
+      "retry": true
+    }
+  ],
+  "results": [
+    {
+      "stage": "original",
+      "question": "分别列出《看过的成绩单还能留作最后一次检验吗》和《评估样本够不够 · 数量》现在实际采用了哪些 Literature，并逐字列出每条本人思考和摘录。请分两组，每组写“### [父卡ID]”，组内每条以“[记录ID]”开头，接着写“本人记录：”和“已存摘录：”及原话。纯摘录请说明没有本人记录。",
+      "gold": [
+        {
+          "cardId": "N-96789a569e095db5",
+          "adopted": [
+            "N-c41df5ce0484f9af",
+            "N-25fa10401db9a21b"
+          ],
+          "records": [
+            {
+              "id": "N-c41df5ce0484f9af",
+              "text": "我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。",
+              "quotes": [
+                "可以用一份验证数据来选择隐藏层数等设置。"
+              ]
+            },
+            {
+              "id": "N-25fa10401db9a21b",
+              "text": "我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。",
+              "quotes": [
+                "如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。"
+              ]
+            }
+          ],
+          "title": "看过的成绩单还能留作最后一次检验吗"
+        },
+        {
+          "cardId": "N-286c02224b006f01",
+          "adopted": [
+            "N-01381dbcfc32f3c4",
+            "N-fb4a6009d6bac876"
+          ],
+          "records": [
+            {
+              "id": "N-01381dbcfc32f3c4",
+              "text": "",
+              "quotes": [
+                "六次独立投掷作例子，其中同一面出现四次。"
+              ]
+            },
+            {
+              "id": "N-fb4a6009d6bac876",
+              "text": "同样留一成，五十条里只有五条，五万条里有五千条。光看比例我判断不了分数有多稳。",
+              "quotes": [
+                "究竟需要多少条还得通过实验判断。"
+              ]
+            }
+          ],
+          "title": "评估样本够不够 · 数量"
+        }
+      ],
+      "versions": [
+        {
+          "cardId": "N-96789a569e095db5",
+          "version": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+          "children": [
+            {
+              "id": "N-c41df5ce0484f9af",
+              "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+            },
+            {
+              "id": "N-25fa10401db9a21b",
+              "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+            }
+          ]
+        },
+        {
+          "cardId": "N-286c02224b006f01",
+          "version": "ae5082e518b6bf0942fefb125621c2940a556ee5965b23958f4d0d83bc0dad26",
+          "children": [
+            {
+              "id": "N-01381dbcfc32f3c4",
+              "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+            },
+            {
+              "id": "N-fb4a6009d6bac876",
+              "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+            }
+          ]
+        }
+      ],
+      "direct": {
+        "cards": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          }
+        ],
+        "unexpected": false,
+        "passed": true,
+        "explicitParentPass": true
+      },
+      "oneShot": {
+        "answer": "### 看过的成绩单还能留作最后一次检验吗\n\n[N-c41df5ce0484f9af]\n本人记录：我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。\n已存摘录：“可以用一份验证数据来选择隐藏层数等设置。”\n\n[N-25fa10401db9a21b]\n本人记录：我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。\n已存摘录：“如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。”\n\n### 评估样本够不够 · 数量\n\n[N-01381dbcfc32f3c4]\n本人记录：纯摘录，没有本人记录。\n已存摘录：“六次独立投掷作例子，其中同一面出现四次。”\n\n[N-fb4a6009d6bac876]\n本人记录：同样留一成，五十条里只有五条，五万条里有五千条。光看比例我判断不了分数有多稳。\n已存摘录：“究竟需要多少条还得通过实验判断。”",
+        "score": {
+          "cards": [
+            {
+              "cardId": "N-96789a569e095db5",
+              "explicitParent": false,
+              "exact": true,
+              "textExact": true
+            },
+            {
+              "cardId": "N-286c02224b006f01",
+              "explicitParent": false,
+              "exact": true,
+              "textExact": true
+            }
+          ],
+          "unexpected": false,
+          "passed": true,
+          "explicitParentPass": false
+        },
+        "readCurrent": true,
+        "trace": [],
+        "cost": {
+          "requests": 1,
+          "inputTokens": 1027,
+          "outputTokens": 282,
+          "toolCalls": 0
+        },
+        "elapsedMs": 2011
+      },
+      "agent": {
+        "answer": "### 《看过的成绩单还能留作最后一次检验吗》的已采用依据 [N-96789a569e095db5]：\n- [N-c41df5ce0484f9af] 模型选择与泛化（教学改写）\n  本人记录：我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。\n  已存摘录：可以用一份验证数据来选择隐藏层数等设置。\n- [N-25fa10401db9a21b] 数据集：拆分原始数据集\n  本人记录：我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。\n  已存摘录：如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。\n解读：只要成绩单被用来指导过模型的设计和参数选择，它就失去了独立终审的资格。\n\n### 《评估样本够不够 · 数量》的已采用依据 [N-286c02224b006f01]：\n- [N-01381dbcfc32f3c4] 模型选择与泛化（教学改写）\n  已存摘录：六次独立投掷作例子，其中同一面出现四次。\n  仅原文摘录，没有本人的观点\n- [N-fb4a6009d6bac876] 数据集：拆分原始数据集\n  本人记录：同样留一成，五十条里只有五条，五万条里有五千条。光看比例我判断不了分数有多稳。\n  已存摘录：究竟需要多少条还得通过实验判断。\n解读：样本数量的波动与绝对规模直接相关，不能单凭比例判断评估结果的稳健性。",
+        "score": {
+          "cards": [
+            {
+              "cardId": "N-96789a569e095db5",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": true
+            },
+            {
+              "cardId": "N-286c02224b006f01",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": true
+            }
+          ],
+          "unexpected": false,
+          "passed": true,
+          "explicitParentPass": true
+        },
+        "readCurrent": true,
+        "trace": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "read": [
+              "N-c41df5ce0484f9af",
+              "N-25fa10401db9a21b"
+            ],
+            "unresolved": 0,
+            "total": 2,
+            "remaining": 0
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "read": [
+              "N-01381dbcfc32f3c4",
+              "N-fb4a6009d6bac876"
+            ],
+            "unresolved": 0,
+            "total": 2,
+            "remaining": 0
+          }
+        ],
+        "cost": {
+          "requests": 2,
+          "inputTokens": 4515,
+          "outputTokens": 483,
+          "toolCalls": 4
+        },
+        "elapsedMs": 3076
+      }
+    },
+    {
+      "stage": "shared",
+      "question": "分别列出《看过的成绩单还能留作最后一次检验吗》和《评估样本够不够 · 数量》现在实际采用了哪些 Literature，并逐字列出每条本人思考和摘录。请分两组，每组写“### [父卡ID]”，组内每条以“[记录ID]”开头，接着写“本人记录：”和“已存摘录：”及原话。纯摘录请说明没有本人记录。",
+      "gold": [
+        {
+          "cardId": "N-96789a569e095db5",
+          "adopted": [
+            "N-c41df5ce0484f9af",
+            "N-25fa10401db9a21b"
+          ],
+          "records": [
+            {
+              "id": "N-c41df5ce0484f9af",
+              "text": "我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。",
+              "quotes": [
+                "可以用一份验证数据来选择隐藏层数等设置。"
+              ]
+            },
+            {
+              "id": "N-25fa10401db9a21b",
+              "text": "我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。",
+              "quotes": [
+                "如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。"
+              ]
+            }
+          ],
+          "title": "看过的成绩单还能留作最后一次检验吗"
+        },
+        {
+          "cardId": "N-286c02224b006f01",
+          "adopted": [
+            "N-01381dbcfc32f3c4",
+            "N-25fa10401db9a21b"
+          ],
+          "records": [
+            {
+              "id": "N-01381dbcfc32f3c4",
+              "text": "",
+              "quotes": [
+                "六次独立投掷作例子，其中同一面出现四次。"
+              ]
+            },
+            {
+              "id": "N-25fa10401db9a21b",
+              "text": "我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。",
+              "quotes": [
+                "如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。"
+              ]
+            }
+          ],
+          "title": "评估样本够不够 · 数量"
+        }
+      ],
+      "versions": [
+        {
+          "cardId": "N-96789a569e095db5",
+          "version": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+          "children": [
+            {
+              "id": "N-c41df5ce0484f9af",
+              "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+            },
+            {
+              "id": "N-25fa10401db9a21b",
+              "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+            }
+          ]
+        },
+        {
+          "cardId": "N-286c02224b006f01",
+          "version": "d1e388029101384007b5ca1f073b74e0394d04763f6b134e31bef3ffe8defe75",
+          "children": [
+            {
+              "id": "N-01381dbcfc32f3c4",
+              "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+            },
+            {
+              "id": "N-25fa10401db9a21b",
+              "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+            }
+          ]
+        }
+      ],
+      "direct": {
+        "cards": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          }
+        ],
+        "unexpected": false,
+        "passed": true,
+        "explicitParentPass": true
+      },
+      "oneShot": {
+        "answer": "### N-96789a569e095db5\n[N-c41df5ce0484f9af]\n本人记录：我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。\n已存摘录：可以用一份验证数据来选择隐藏层数等设置。\n\n[N-25fa10401db9a21b]\n本人记录：我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。\n已存摘录：如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。\n\n### N-286c02224b006f01\n[N-01381dbcfc32f3c4]\n本人记录：仅原文摘录，没有本人的观点\n已存摘录：六次独立投掷作例子，其中同一面出现四次。\n\n[N-25fa10401db9a21b]\n本人记录：我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。\n已存摘录：如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。",
+        "score": {
+          "cards": [
+            {
+              "cardId": "N-96789a569e095db5",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": true
+            },
+            {
+              "cardId": "N-286c02224b006f01",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": true
+            }
+          ],
+          "unexpected": false,
+          "passed": true,
+          "explicitParentPass": true
+        },
+        "readCurrent": true,
+        "trace": [],
+        "cost": {
+          "requests": 1,
+          "inputTokens": 1036,
+          "outputTokens": 308,
+          "toolCalls": 0
+        },
+        "elapsedMs": 1597
+      },
+      "agent": {
+        "answer": "### 《看过的成绩单还能留作最后一次检验吗》的已采用依据 [N-96789a569e095db5]：\n- [N-c41df5ce0484f9af] 模型选择与泛化（教学改写）\n  本人记录：我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。\n  已存摘录：可以用一份验证数据来选择隐藏层数等设置。\n- [N-25fa10401db9a21b] 数据集：拆分原始数据集\n  本人记录：我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。\n  已存摘录：如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。\n解读：只要成绩单被用来指导过模型的设计和参数选择，它就失去了独立终审的资格。\n\n### 《评估样本够不够 · 数量》的已采用依据 [N-286c02224b006f01]：\n- [N-01381dbcfc32f3c4] 模型选择与泛化（教学改写）\n  已存摘录：六次独立投掷作例子，其中同一面出现四次。\n  仅原文摘录，没有本人的观点\n- [N-25fa10401db9a21b] 数据集：拆分原始数据集\n  本人记录：我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。\n  已存摘录：如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。\n解读：当前版本的“评估样本够不够 · 数量”卡片调整了依据，引入了反复依据评估结果改模型的Literature，用以辅助探讨成绩波动与样本特征的关系。",
+        "score": {
+          "cards": [
+            {
+              "cardId": "N-96789a569e095db5",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": true
+            },
+            {
+              "cardId": "N-286c02224b006f01",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": true
+            }
+          ],
+          "unexpected": false,
+          "passed": true,
+          "explicitParentPass": true
+        },
+        "readCurrent": true,
+        "trace": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "read": [
+              "N-c41df5ce0484f9af",
+              "N-25fa10401db9a21b"
+            ],
+            "unresolved": 0,
+            "total": 2,
+            "remaining": 0
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "read": [
+              "N-01381dbcfc32f3c4",
+              "N-25fa10401db9a21b"
+            ],
+            "unresolved": 0,
+            "total": 2,
+            "remaining": 0
+          }
+        ],
+        "cost": {
+          "requests": 2,
+          "inputTokens": 8158,
+          "outputTokens": 508,
+          "toolCalls": 4
+        },
+        "elapsedMs": 3678
+      }
+    },
+    {
+      "stage": "restored",
+      "question": "分别列出《看过的成绩单还能留作最后一次检验吗》和《评估样本够不够 · 数量》现在实际采用了哪些 Literature，并逐字列出每条本人思考和摘录。请分两组，每组写“### [父卡ID]”，组内每条以“[记录ID]”开头，接着写“本人记录：”和“已存摘录：”及原话。纯摘录请说明没有本人记录。",
+      "gold": [
+        {
+          "cardId": "N-96789a569e095db5",
+          "adopted": [
+            "N-c41df5ce0484f9af",
+            "N-25fa10401db9a21b"
+          ],
+          "records": [
+            {
+              "id": "N-c41df5ce0484f9af",
+              "text": "我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。",
+              "quotes": [
+                "可以用一份验证数据来选择隐藏层数等设置。"
+              ]
+            },
+            {
+              "id": "N-25fa10401db9a21b",
+              "text": "我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。",
+              "quotes": [
+                "如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。"
+              ]
+            }
+          ],
+          "title": "看过的成绩单还能留作最后一次检验吗"
+        },
+        {
+          "cardId": "N-286c02224b006f01",
+          "adopted": [
+            "N-01381dbcfc32f3c4",
+            "N-fb4a6009d6bac876"
+          ],
+          "records": [
+            {
+              "id": "N-01381dbcfc32f3c4",
+              "text": "",
+              "quotes": [
+                "六次独立投掷作例子，其中同一面出现四次。"
+              ]
+            },
+            {
+              "id": "N-fb4a6009d6bac876",
+              "text": "同样留一成，五十条里只有五条，五万条里有五千条。光看比例我判断不了分数有多稳。",
+              "quotes": [
+                "究竟需要多少条还得通过实验判断。"
+              ]
+            }
+          ],
+          "title": "评估样本够不够 · 数量"
+        }
+      ],
+      "versions": [
+        {
+          "cardId": "N-96789a569e095db5",
+          "version": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+          "children": [
+            {
+              "id": "N-c41df5ce0484f9af",
+              "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+            },
+            {
+              "id": "N-25fa10401db9a21b",
+              "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+            }
+          ]
+        },
+        {
+          "cardId": "N-286c02224b006f01",
+          "version": "ae5082e518b6bf0942fefb125621c2940a556ee5965b23958f4d0d83bc0dad26",
+          "children": [
+            {
+              "id": "N-01381dbcfc32f3c4",
+              "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+            },
+            {
+              "id": "N-fb4a6009d6bac876",
+              "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+            }
+          ]
+        }
+      ],
+      "direct": {
+        "cards": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "explicitParent": true,
+            "exact": true,
+            "textExact": true
+          }
+        ],
+        "unexpected": false,
+        "passed": true,
+        "explicitParentPass": true
+      },
+      "oneShot": {
+        "answer": "### 看过的成绩单还能留作最后一次检验吗\n\n[N-c41df5ce0484f9af]\n本人记录：我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。\n已存摘录：可以用一份验证数据来选择隐藏层数等设置。\n\n[N-25fa10401db9a21b]\n本人记录：我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。\n已存摘录：如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。\n\n### 评估样本够不够 · 数量\n\n[N-01381dbcfc32f3c4]\n本人记录：纯摘录，没有本人记录。\n已存摘录：六次独立投掷作例子，其中同一面出现四次。\n\n[N-fb4a6009d6bac876]\n本人记录：同样留一成，五十条里只有五条，五万条里有五千条。光看比例我判断不了分数有多稳。\n已存摘录：究竟需要多少条还得通过实验判断。",
+        "score": {
+          "cards": [
+            {
+              "cardId": "N-96789a569e095db5",
+              "explicitParent": false,
+              "exact": true,
+              "textExact": true
+            },
+            {
+              "cardId": "N-286c02224b006f01",
+              "explicitParent": false,
+              "exact": true,
+              "textExact": true
+            }
+          ],
+          "unexpected": false,
+          "passed": true,
+          "explicitParentPass": false
+        },
+        "readCurrent": true,
+        "trace": [],
+        "cost": {
+          "requests": 1,
+          "inputTokens": 1026,
+          "outputTokens": 282,
+          "toolCalls": 0
+        },
+        "elapsedMs": 1601
+      },
+      "agent": {
+        "answer": "### 《看过的成绩单还能留作最后一次检验吗》的已采用依据 [N-96789a569e095db5]：\n- [N-c41df5ce0484f9af] 模型选择与泛化（教学改写）\n  本人记录：我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。\n  已存摘录：可以用一份验证数据来选择隐藏层数等设置。\n- [N-25fa10401db9a21b] 数据集：拆分原始数据集\n  本人记录：我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。\n  已存摘录：如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。\n解读：只要看过成绩并依此调整过方案，该数据集就不能再承担独立最终检验的任务。\n\n### 《评估样本够不够 · 数量》的已采用依据 [N-286c02224b006f01]：\n- [N-01381dbcfc32f3c4] 模型选择与泛化（教学改写）\n  已存摘录：六次独立投掷作例子，其中同一面出现四次。\n  仅原文摘录，没有本人的观点\n- [N-fb4a6009d6bac876] 数据集：拆分原始数据集\n  本人记录：同样留一成，五十条里只有五条，五万条里有五千条。光看比例我判断不了分数有多稳。\n  已存摘录：究竟需要多少条还得通过实验判断。\n解读：评估样本的绝对数量和随机波动会直接影响测试成绩的稳健性，需结合实验来判断。",
+        "score": {
+          "cards": [
+            {
+              "cardId": "N-96789a569e095db5",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": true
+            },
+            {
+              "cardId": "N-286c02224b006f01",
+              "explicitParent": true,
+              "exact": true,
+              "textExact": true
+            }
+          ],
+          "unexpected": false,
+          "passed": true,
+          "explicitParentPass": true
+        },
+        "readCurrent": true,
+        "trace": [
+          {
+            "cardId": "N-96789a569e095db5",
+            "read": [
+              "N-c41df5ce0484f9af",
+              "N-25fa10401db9a21b"
+            ],
+            "unresolved": 0,
+            "total": 2,
+            "remaining": 0
+          },
+          {
+            "cardId": "N-286c02224b006f01",
+            "read": [
+              "N-01381dbcfc32f3c4",
+              "N-fb4a6009d6bac876"
+            ],
+            "unresolved": 0,
+            "total": 2,
+            "remaining": 0
+          }
+        ],
+        "cost": {
+          "requests": 2,
+          "inputTokens": 5807,
+          "outputTokens": 484,
+          "toolCalls": 4
+        },
+        "elapsedMs": 3283
+      }
+    }
+  ],
+  "earlierPilot": [
+    {
+      "stage": "original",
+      "oneShot": {
+        "requests": 1,
+        "inputTokens": 995,
+        "outputTokens": 378,
+        "toolCalls": 0
+      },
+      "agent": {
+        "requests": 2,
+        "inputTokens": 4173,
+        "outputTokens": 711,
+        "toolCalls": 4
+      },
+      "agentReadCurrent": true,
+      "error": null
+    },
+    {
+      "stage": "shared",
+      "oneShot": {
+        "requests": 1,
+        "inputTokens": 1005,
+        "outputTokens": 514,
+        "toolCalls": 0
+      },
+      "error": "429"
+    },
+    {
+      "stage": "restored",
+      "oneShot": {
+        "requests": 1,
+        "inputTokens": 995,
+        "outputTokens": 353,
+        "toolCalls": 0
+      },
+      "agent": {
+        "requests": 2,
+        "inputTokens": 8525,
+        "outputTokens": 836,
+        "toolCalls": 0
+      },
+      "agentReadCurrent": false,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "learning-workbench",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Unified PDF, EPUB and Markdown learning workflow for Obsidian.",
+  "main": "main.js",
+  "scripts": {
+    "build": "node esbuild.config.mjs production",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "verify": "pnpm check && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "foliate-js": "1.0.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@codemirror/state": "6.5.0",
+    "@codemirror/view": "6.38.6",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.14.4",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}

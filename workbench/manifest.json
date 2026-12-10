@@ -1,0 +1,9 @@
+{
+  "id": "learning-workbench",
+  "name": "学习工作台 · DSH",
+  "version": "0.4.0",
+  "minAppVersion": "1.14.4",
+  "description": "在原文旁解释概念、整理 Literature，并通过 DSH 找回跨材料的个人观点。",
+  "author": "个人学习库",
+  "isDesktopOnly": true
+}

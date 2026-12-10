@@ -1,0 +1,13 @@
+node_modules/
+.pnpm-store/
+.local/
+trial-vault/
+outputs/
+workbench/main.js
+workbench/chat-plugin/main.js
+*.log
+.env
+.env.*
+.DS_Store
+__pycache__/
+*.py[cod]

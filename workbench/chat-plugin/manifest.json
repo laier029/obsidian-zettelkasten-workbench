@@ -1,0 +1,9 @@
+{
+  "id": "learning-chat",
+  "name": "DSH 学习对话",
+  "version": "0.1.0",
+  "minAppVersion": "1.14.4",
+  "description": "在独立对话中提问、引用笔记和阅读选段，并从回答回到原文。",
+  "author": "个人学习库",
+  "isDesktopOnly": true
+}

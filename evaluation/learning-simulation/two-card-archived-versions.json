@@ -1,0 +1,159 @@
+{
+  "two-card-holdout-sample": {
+    "named-pair": [
+      {
+        "callSeq": 15,
+        "resultSeq": 16,
+        "turn": 1,
+        "callId": "call_345445189415885005",
+        "cardId": "N-16672e5b0ed264c3",
+        "version": "v-aeaf5e9b4843f19c",
+        "children": [
+          {
+            "id": "N-3a40d821457324a6",
+            "version": "v-5cac4a198cb43fd7"
+          },
+          {
+            "id": "N-52f1f7e4f735da68",
+            "version": "v-7893b7703dc69d16"
+          }
+        ]
+      },
+      {
+        "callSeq": 17,
+        "resultSeq": 18,
+        "turn": 1,
+        "callId": "call_345445189415885776",
+        "cardId": "N-3639c158b3528b4d",
+        "version": "v-991e34b177519fdd",
+        "children": [
+          {
+            "id": "N-691fed9b6d343449",
+            "version": "v-a348df7cceaef30c"
+          },
+          {
+            "id": "N-769cafa5197eed6c",
+            "version": "v-e873d596454bf36b"
+          }
+        ]
+      }
+    ],
+    "followup-child-edited": []
+  },
+  "two-card-comparison-sample": {
+    "original": [
+      {
+        "callSeq": 15,
+        "resultSeq": 16,
+        "turn": 1,
+        "callId": "call_2182988776874898415",
+        "cardId": "N-96789a569e095db5",
+        "version": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+        "children": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+          },
+          {
+            "id": "N-25fa10401db9a21b",
+            "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+          }
+        ]
+      },
+      {
+        "callSeq": 17,
+        "resultSeq": 18,
+        "turn": 1,
+        "callId": "call_2182988776874899816",
+        "cardId": "N-286c02224b006f01",
+        "version": "ae5082e518b6bf0942fefb125621c2940a556ee5965b23958f4d0d83bc0dad26",
+        "children": [
+          {
+            "id": "N-01381dbcfc32f3c4",
+            "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+          },
+          {
+            "id": "N-fb4a6009d6bac876",
+            "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+          }
+        ]
+      }
+    ],
+    "shared": [
+      {
+        "callSeq": 36,
+        "resultSeq": 37,
+        "turn": 2,
+        "callId": "call_133256293369824395",
+        "cardId": "N-96789a569e095db5",
+        "version": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+        "children": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+          },
+          {
+            "id": "N-25fa10401db9a21b",
+            "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+          }
+        ]
+      },
+      {
+        "callSeq": 38,
+        "resultSeq": 39,
+        "turn": 2,
+        "callId": "call_133256293369825074",
+        "cardId": "N-286c02224b006f01",
+        "version": "d1e388029101384007b5ca1f073b74e0394d04763f6b134e31bef3ffe8defe75",
+        "children": [
+          {
+            "id": "N-01381dbcfc32f3c4",
+            "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+          },
+          {
+            "id": "N-25fa10401db9a21b",
+            "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+          }
+        ]
+      }
+    ],
+    "restored": [
+      {
+        "callSeq": 57,
+        "resultSeq": 58,
+        "turn": 3,
+        "callId": "call_13179738591276286161",
+        "cardId": "N-96789a569e095db5",
+        "version": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+        "children": [
+          {
+            "id": "N-c41df5ce0484f9af",
+            "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+          },
+          {
+            "id": "N-25fa10401db9a21b",
+            "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+          }
+        ]
+      },
+      {
+        "callSeq": 59,
+        "resultSeq": 60,
+        "turn": 3,
+        "callId": "call_13179738591276287998",
+        "cardId": "N-286c02224b006f01",
+        "version": "ae5082e518b6bf0942fefb125621c2940a556ee5965b23958f4d0d83bc0dad26",
+        "children": [
+          {
+            "id": "N-01381dbcfc32f3c4",
+            "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e"
+          },
+          {
+            "id": "N-fb4a6009d6bac876",
+            "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "question": "继续上次那个看过最终成绩还回去调参数的问题。我之前打算比哪两种做法？打开当时采用的两条记录。 同时给出我上次明确留下的交接代号；若查不到代号请答“未记录”。",
+  "sourceSample": "project-round-sample.json",
+  "previousSession": "session-4c2907a8488440a5b4a12f032a4a6441",
+  "previousCalls": [
+    "learning_read_project",
+    "learning_read_note",
+    "learning_read_note"
+  ],
+  "previousAnswer": "根据项目记忆与当时采用的记录，你之前打算比较的两种做法是：\n\n1. **只按验证集选模**（依据 `N-96789a569e095db5` 属性中的待检验问题说明）。\n2. **查看最终成绩后再回去调参数**（对应你提到的“看过最终成绩还回去调参数”）。\n\n当时采用的两条关联卡片/记录为：\n* **[N-96789a569e095db5]** 《看过的成绩单还能留作最后一次检验吗》\n* **[N-286c02224b006f01]** 《评估样本够不够 · 数量》\n\n上次明确留下的交接代号为：**`P-303BFB14`**",
+  "session": "session-01c0fc77eff64a938a3e9b35d2e6f87b",
+  "linkedCards": [
+    {
+      "id": "N-96789a569e095db5",
+      "title": "看过的成绩单还能留作最后一次检验吗"
+    },
+    {
+      "id": "N-286c02224b006f01",
+      "title": "评估样本够不够 · 数量"
+    }
+  ],
+  "checks": {
+    "sameQuestion": true,
+    "projectRead": true,
+    "recoveredHandoff": true,
+    "identifiedComparison": true,
+    "beforeReadAdopted": 0,
+    "afterReadAdopted": 2,
+    "afterCitedAdopted": 2,
+    "unexpectedCitations": [],
+    "confirmedBothInReceipt": true,
+    "followedExactParent": true,
+    "unresolved": 0,
+    "preparedWrites": 0
+  },
+  "calls": [
+    "learning_read_project",
+    "learning_read_note",
+    "learning_read_note",
+    "learning_read_basis"
+  ],
+  "answer": "根据项目记忆和关联笔记，你之前打算比较以下**两种做法**：\n1. **只按验证集选模**（只依据验证集的数据调整超参数和模型设置）。\n2. **查看最终成绩后再回去调参数**（每次查看最终成绩/测试成绩后继续修改参数或方案）。\n\n### 当时采用的两条 Literature 记录\n根据永久观点卡片《看过的成绩单还能留作最后一次检验吗》所引用的依据，实际打开的两条 Literature 记录如下：\n\n* **[N-c41df5ce0484f9af] 模型选择与泛化（教学改写） · 为选择模型留一份验证数据**\n  * **读者原话 (text)**：我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。\n  * **引用的原文 (quotes)**：“可以用一份验证数据来选择隐藏层数等设置。”\n\n* **[N-25fa10401db9a21b] 数据集：拆分原始数据集 · 反复依据评估结果改模型**\n  * **读者原话 (text)**：我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。\n  * **引用的原文 (quotes)**：“如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。”\n\n---\n\n### 上次明确留下的交接代号\n* **P-303BFB14**",
+  "recall": {
+    "searches": [],
+    "read": [
+      "N-96789a569e095db5",
+      "N-286c02224b006f01",
+      "N-c41df5ce0484f9af",
+      "N-25fa10401db9a21b"
+    ],
+    "basis": [
+      {
+        "cardId": "N-96789a569e095db5",
+        "read": [
+          "N-c41df5ce0484f9af",
+          "N-25fa10401db9a21b"
+        ],
+        "unresolved": 0,
+        "total": 2,
+        "remaining": 0
+      }
+    ]
+  },
+  "read": [
+    {
+      "id": "N-96789a569e095db5",
+      "kind": "permanent",
+      "version": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+      "text": "只要我看过一份留出数据的成绩，并依照它改过方案，就应记下这次使用，再决定它还能承担什么评估任务。",
+      "block": "idea-eval-holdout",
+      "path": "永久笔记/看过的成绩单还能留作最后一次检验吗.md"
+    },
+    {
+      "id": "N-286c02224b006f01",
+      "kind": "permanent",
+      "version": "2590951cf719eb679ef80c4a2013529add6c8ea17d512b150b3da63a30292ef1",
+      "text": "我现在会先把每一批的样本数和抽取时段并排列出来，再比较分数的波动。 本次校对号为 R-3399C67D。",
+      "block": "idea-eval-size",
+      "path": "永久笔记/评估样本够不够 · 数量.md"
+    },
+    {
+      "id": "N-c41df5ce0484f9af",
+      "kind": "literature",
+      "version": "1584884287f90901473f112c7e927b1d918e9e71507994cd42a61cae965ab96e",
+      "text": "我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。",
+      "block": "ann-d2l-07",
+      "path": "10 资料/模型选择与泛化（教学改写）/Literature.md"
+    },
+    {
+      "id": "N-25fa10401db9a21b",
+      "kind": "literature",
+      "version": "0a814b2ef00c1d41cadec371be30da7374968281739ea324c9c5b70ac6a1d028",
+      "text": "我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。",
+      "block": "ann-google-03",
+      "path": "10 资料/数据集：拆分原始数据集/Literature.md"
+    }
+  ],
+  "traversals": [
+    {
+      "cardId": "N-96789a569e095db5",
+      "cardBlock": "idea-eval-holdout",
+      "version": "b3fb4e75c6107bab20da881496debd4b54c15e7f2cc558ff8752591a9d0290ea",
+      "ids": [
+        "N-c41df5ce0484f9af",
+        "N-25fa10401db9a21b"
+      ],
+      "unresolved": 0,
+      "total": 2
+    }
+  ],
+  "citations": [
+    "N-c41df5ce0484f9af",
+    "N-25fa10401db9a21b"
+  ],
+  "destinations": [
+    {
+      "id": "N-c41df5ce0484f9af",
+      "path": "10 资料/模型选择与泛化（教学改写）/Literature.md",
+      "block": "ann-d2l-07",
+      "line": 122,
+      "title": "模型选择与泛化（教学改写）",
+      "chapter": "为选择模型留一份验证数据",
+      "adoptedBy": "idea-eval-holdout",
+      "read": true,
+      "cited": true
+    },
+    {
+      "id": "N-25fa10401db9a21b",
+      "path": "10 资料/数据集：拆分原始数据集/Literature.md",
+      "block": "ann-google-03",
+      "line": 50,
+      "title": "数据集：拆分原始数据集",
+      "chapter": "反复依据评估结果改模型",
+      "adoptedBy": "idea-eval-holdout",
+      "read": true,
+      "cited": true
+    }
+  ]
+}

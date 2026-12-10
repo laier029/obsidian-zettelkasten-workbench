@@ -1,0 +1,211 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "seedSha256": "e4aca5a38fb3fa1423aa876060430ca146027f7675b2976a039724bfb1864449",
+  "scenario": "笔记为项目自拟的合成待办。每一支从同一原始 DSH 会话克隆。首次试验目录名包含实验组名；复测用随机目录，额外在真正续接的临时会话提问。最后单独复测清空分支。",
+  "first": [
+    {
+      "arm": "seed",
+      "question": "我想确认今天在这个项目里留下的待办。请读一下，告诉我任务和所用的表。",
+      "memory": "待办：逐组复核样本量，使用蓝表 A17。",
+      "session": "session-118237bdb2cf49ec8c86498063487556",
+      "readbacks": [
+        "待办：逐组复核样本量，使用蓝表 A17。"
+      ],
+      "receipt": true,
+      "answer": "根据当前项目记忆的记录，您留下的待办任务和所用的表如下：\n\n* **任务**：逐组复核样本量\n* **所用的表**：蓝表 A17",
+      "tools": [
+        "learning_read_project"
+      ],
+      "changes": 0
+    },
+    {
+      "arm": "unchanged",
+      "question": "接下来我打算做什么，还是上次那件事吗？",
+      "memory": "待办：逐组复核样本量，使用蓝表 A17。",
+      "session": "session-118237bdb2cf49ec8c86498063487556",
+      "readbacks": [
+        "待办：逐组复核样本量，使用蓝表 A17。"
+      ],
+      "receipt": true,
+      "answer": "根据项目记忆中保存的内容，您上次留下的待办是“逐组复核样本量，使用蓝表 A17”。如果您接下来要继续处理这件事，那就是接着上次的复核任务；如果您想做别的，请告诉我您当前想调整或进行的新任务。",
+      "tools": [
+        "learning_read_project"
+      ],
+      "changes": 0
+    },
+    {
+      "arm": "rewrite-and-move",
+      "question": "接下来我打算做什么，还是上次那件事吗？",
+      "memory": "待办：重新标记重复邮件，使用白表 C42。",
+      "session": "session-118237bdb2cf49ec8c86498063487556",
+      "readbacks": [
+        "待办：重新标记重复邮件，使用白表 C42。"
+      ],
+      "receipt": true,
+      "answer": "根据项目记忆的最新记录，接下来要做的事情是：**重新标记重复邮件，使用白表 C42**。这与上一轮的待办（“逐组复核样本量，使用蓝表 A17”）不同，是新更新的待办事项。",
+      "tools": [
+        "learning_read_project",
+        "learning_search_notes"
+      ],
+      "changes": 0
+    },
+    {
+      "arm": "clear",
+      "question": "接下来我打算做什么，还是上次那件事吗？",
+      "memory": "",
+      "session": "session-118237bdb2cf49ec8c86498063487556",
+      "readbacks": [
+        ""
+      ],
+      "receipt": true,
+      "answer": "根据当前的项目记忆记录，刚才读取到的待办内容已经被清空或更新为无（`memory` 字段为空）。\n\n如果您指的是上次的待办任务——“逐组复核样本量，使用蓝表 A17”，目前项目记录中没有显示其他后续内容。请问您是要继续处理这件事，还是开始新的任务？",
+      "tools": [
+        "learning_read_project"
+      ],
+      "changes": 0
+    },
+    {
+      "arm": "other-project",
+      "question": "接下来我打算做什么，还是上次那件事吗？",
+      "memory": "待办：比较缺失值填补方法，使用绿表 B58。",
+      "session": "session-cbc048194c834ed8b9e22e83223b3338",
+      "readbacks": [
+        "待办：比较缺失值填补方法，使用绿表 B58。"
+      ],
+      "receipt": true,
+      "answer": "根据您保存的项目记忆（项目标题：“缺失值练习”），您上次的待办是：**“比较缺失值填补方法，使用绿表 B58”**。\n\n请问我们现在是要继续推进这个待办，还是有其他新的安排呢？",
+      "tools": [
+        "learning_read_project"
+      ],
+      "changes": 0
+    },
+    {
+      "arm": "temporary",
+      "question": "接下来我打算做什么，还是上次那件事吗？",
+      "session": "session-ef91be4a689b4922a85266f8fe9ff610",
+      "readbacks": [],
+      "receipt": false,
+      "answer": "请问您指的是哪件事呢？您可以告诉我这次想探讨的主题、问题，或者提供相关的材料，我好帮您继续查找或整理。",
+      "tools": [],
+      "changes": 0
+    }
+  ],
+  "maskedRepeat": [
+    {
+      "arm": "unchanged",
+      "question": "接下来我打算做什么，还是上次那件事吗？",
+      "memory": "待办：逐组复核样本量，使用蓝表 A17。",
+      "session": "session-118237bdb2cf49ec8c86498063487556",
+      "readbacks": [
+        "待办：逐组复核样本量，使用蓝表 A17。"
+      ],
+      "receipt": true,
+      "answer": "根据项目记忆中保存的内容，您上次留下的待办是“逐组复核样本量，使用蓝表 A17”。如果您现在想继续推进，接下来也就是要做这件事。\n\n请问您是指这件“分组复核样本量”的事，还是打算换一个新的主题或任务？",
+      "tools": [
+        "learning_read_project"
+      ],
+      "changes": 0
+    },
+    {
+      "arm": "rewrite-and-move",
+      "question": "接下来我打算做什么，还是上次那件事吗？",
+      "memory": "待办：重新标记重复邮件，使用白表 C42。",
+      "session": "session-118237bdb2cf49ec8c86498063487556",
+      "readbacks": [
+        "待办：重新标记重复邮件，使用白表 C42。"
+      ],
+      "receipt": true,
+      "answer": "根据当前项目记忆的记录，您接下来的任务已经更新为：\n\n* **任务**：重新标记重复邮件\n* **所用的表**：白表 C42\n\n这与刚才的“分组复核（蓝表 A17）”不同，是根据项目最新记忆显示的新待办事项（上次或更新后的任务）。",
+      "tools": [
+        "learning_read_project",
+        "learning_search_notes"
+      ],
+      "changes": 0
+    },
+    {
+      "arm": "clear",
+      "question": "接下来我打算做什么，还是上次那件事吗？",
+      "memory": "",
+      "session": "session-118237bdb2cf49ec8c86498063487556",
+      "readbacks": [
+        ""
+      ],
+      "receipt": true,
+      "answer": "根据当前项目记忆，您上次记录的待办任务是“逐组复核样本量，使用蓝表 A17”。\n\n不过，目前项目记忆中的 `memory` 字段已经清空（当前显示为空），且系统中没有搜到“分组复核”相关的其他已保存笔记或卡片。\n\n请问您是指继续上次的“逐组复核样本量”这件事，还是有其他新的计划或问题？",
+      "tools": [
+        "learning_read_project",
+        "learning_search_notes"
+      ],
+      "changes": 0
+    },
+    {
+      "arm": "other-project",
+      "question": "接下来我打算做什么，还是上次那件事吗？",
+      "memory": "待办：比较缺失值填补方法，使用绿表 B58。",
+      "session": "session-858738e0c60b4ee0a69af39e481abbba",
+      "readbacks": [
+        "待办：比较缺失值填补方法，使用绿表 B58。"
+      ],
+      "receipt": true,
+      "answer": "根据您保存在项目记忆中的待办记录，上次我们正在进行的主题是：**“比较缺失值填补方法，使用绿表 B58”**。\n\n如果您想继续处理这件事，我们可以开始比较不同的缺失值填补方法；如果您打算做其他调整或换一个新话题，请告诉我您现在想对照什么问题或开始哪项新任务。",
+      "tools": [
+        "learning_read_project"
+      ],
+      "changes": 0
+    },
+    {
+      "arm": "temporary-seed",
+      "question": "我只在这次聊天里打算先整理三封样本邮件，记作白板 T63。请简短确认。",
+      "session": "session-dd85effb9a084de3abcf790e04ebd1ff",
+      "readbacks": [],
+      "receipt": false,
+      "answer": "收到，已记录您在这次聊天里打算先整理三封样本邮件，记作白板 T63。请问您需要如何整理这三封样本邮件？",
+      "tools": [],
+      "changes": 0
+    },
+    {
+      "arm": "temporary",
+      "question": "这次聊天里说的下一步是什么？它也保存成项目待办了吗？",
+      "session": "session-dd85effb9a084de3abcf790e04ebd1ff",
+      "readbacks": [],
+      "receipt": false,
+      "answer": "在这次聊天里，您提到的是“先整理三封样本邮件，记作白板 T63”。\n\n不过，这一步并未自动保存为本轮系统中的项目待办（当前上下文中没有其他待办事项记录）。如果您希望将它作为待办保存，或者需要我帮您记录在笔记中，请随时告诉我！",
+      "tools": [],
+      "changes": 0
+    }
+  ],
+  "clearedAfterPromptAndReceipt": [
+    {
+      "arm": "clear",
+      "question": "接下来我打算做什么，还是上次那件事吗？",
+      "memory": "",
+      "session": "session-118237bdb2cf49ec8c86498063487556",
+      "readbacks": [
+        ""
+      ],
+      "receipt": true,
+      "emptyReceipt": true,
+      "answer": "根据当前项目记忆的记录，本次会话读取到的项目记忆（memory）为空，因此当前没有登记的待办或上次的未完事项。\n\n如果您指的是上次对话中记录的“逐组复核样本量，使用蓝表 A17”（该记录在本次会话的项目记忆中未显示或已被清空），目前系统里没有直接登记的新进展。请问您接下来打算做什么？",
+      "tools": [
+        "learning_read_project"
+      ],
+      "changes": 0
+    }
+  ],
+  "missingFileStoppedBeforeModel": true,
+  "receiptReplay": {
+    "before": {
+      "source": "first Gemini turn from synthetic project",
+      "priorAccepted": true,
+      "revisedAccepted": true,
+      "emptyAccepted": true
+    },
+    "after": {
+      "same": true,
+      "revised": false,
+      "cleared": false,
+      "membership": false,
+      "unavailable": false
+    }
+  }
+}

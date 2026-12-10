@@ -1,0 +1,2272 @@
+{
+  "sourceDigest": "2f89075bea089bb5690ec9005d2c48fe0c105c6c782ac5bf741ed38fc9f21ba8",
+  "pricing": {
+    "byte": "One token per UTF-8 byte",
+    "e5": "Existing multilingual-e5-small tokenizer over serialized prompts, without padding or truncation; proxy only"
+  },
+  "modelWindow": 32768,
+  "utf16Units": 33610,
+  "utf8Bytes": 100830,
+  "variedUnits": 24242,
+  "variedBytes": 54782,
+  "warmupBytes": 24669,
+  "policies": [
+    {
+      "name": "4k",
+      "first": 4096,
+      "continued": 4096,
+      "headroom": 4096,
+      "retain": 1024
+    },
+    {
+      "name": "4k-reserve-6k",
+      "first": 4096,
+      "continued": 4096,
+      "headroom": 6144,
+      "retain": 1024
+    },
+    {
+      "name": "4k-reserve-8k",
+      "first": 4096,
+      "continued": 4096,
+      "headroom": 8192,
+      "retain": 1024
+    },
+    {
+      "name": "4k-reduced-tail",
+      "first": 4096,
+      "continued": 4096,
+      "headroom": 4096,
+      "retain": 512
+    },
+    {
+      "name": "8k",
+      "first": 8192,
+      "continued": 8192,
+      "headroom": 8192,
+      "retain": 1024
+    },
+    {
+      "name": "4k-then-8k",
+      "first": 4096,
+      "continued": 8192,
+      "headroom": 8192,
+      "retain": 1024
+    },
+    {
+      "name": "4k-then-8k-same-reserve",
+      "first": 4096,
+      "continued": 8192,
+      "headroom": 4096,
+      "retain": 1024
+    },
+    {
+      "name": "4k-then-8k-reduced-tail",
+      "first": 4096,
+      "continued": 8192,
+      "headroom": 8192,
+      "retain": 512
+    },
+    {
+      "name": "4k-then-6k",
+      "first": 4096,
+      "continued": 6144,
+      "headroom": 6144,
+      "retain": 1024
+    },
+    {
+      "name": "4k-then-6k-same-reserve",
+      "first": 4096,
+      "continued": 6144,
+      "headroom": 4096,
+      "retain": 1024
+    },
+    {
+      "name": "4k-then-6k-reduced-tail",
+      "first": 4096,
+      "continued": 6144,
+      "headroom": 4096,
+      "retain": 512
+    }
+  ],
+  "rows": [
+    {
+      "policy": "4k",
+      "tokenizer": "byte",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2933,
+      "input": 433,
+      "output": 15,
+      "largestOutput": 15,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k",
+      "tokenizer": "byte",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 8327,
+      "input": 12372,
+      "output": 178,
+      "largestOutput": 72,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k",
+      "tokenizer": "byte",
+      "task": "all",
+      "complete": true,
+      "calls": 36,
+      "summaries": 9,
+      "overflows": 0,
+      "peak": 29885,
+      "input": 627952,
+      "output": 3471,
+      "largestOutput": 204,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k",
+      "tokenizer": "byte",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27807,
+      "input": 25307,
+      "output": 15,
+      "largestOutput": 15,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k",
+      "tokenizer": "byte",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 5,
+      "summaries": 1,
+      "overflows": 1,
+      "peak": 32822,
+      "input": 65710,
+      "output": 380,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k",
+      "tokenizer": "byte",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 19,
+      "summaries": 3,
+      "overflows": 1,
+      "peak": 32840,
+      "input": 361878,
+      "output": 1515,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k",
+      "tokenizer": "e5",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2673,
+      "input": 173,
+      "output": 4,
+      "largestOutput": 4,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k",
+      "tokenizer": "e5",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 4202,
+      "input": 3613,
+      "output": 73,
+      "largestOutput": 30,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k",
+      "tokenizer": "e5",
+      "task": "all",
+      "complete": true,
+      "calls": 28,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 28332,
+      "input": 353001,
+      "output": 857,
+      "largestOutput": 51,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k",
+      "tokenizer": "e5",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 9826,
+      "input": 7326,
+      "output": 4,
+      "largestOutput": 4,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k",
+      "tokenizer": "e5",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 11596,
+      "input": 25552,
+      "output": 73,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k",
+      "tokenizer": "e5",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 15,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 28513,
+      "input": 253193,
+      "output": 438,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "byte",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2933,
+      "input": 433,
+      "output": 15,
+      "largestOutput": 15,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "byte",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 8327,
+      "input": 12372,
+      "output": 178,
+      "largestOutput": 72,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "byte",
+      "task": "all",
+      "complete": true,
+      "calls": 37,
+      "summaries": 10,
+      "overflows": 0,
+      "peak": 29885,
+      "input": 630865,
+      "output": 3675,
+      "largestOutput": 204,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "byte",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27807,
+      "input": 25307,
+      "output": 15,
+      "largestOutput": 15,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "byte",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 5,
+      "summaries": 1,
+      "overflows": 1,
+      "peak": 32822,
+      "input": 65710,
+      "output": 380,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "byte",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 21,
+      "summaries": 5,
+      "overflows": 1,
+      "peak": 32840,
+      "input": 367704,
+      "output": 1923,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "e5",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2672,
+      "input": 172,
+      "output": 4,
+      "largestOutput": 4,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "e5",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 4199,
+      "input": 3604,
+      "output": 73,
+      "largestOutput": 30,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "e5",
+      "task": "all",
+      "complete": true,
+      "calls": 28,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 27222,
+      "input": 333069,
+      "output": 857,
+      "largestOutput": 51,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "e5",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 9827,
+      "input": 7327,
+      "output": 4,
+      "largestOutput": 4,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "e5",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 11596,
+      "input": 25552,
+      "output": 73,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-6k",
+      "tokenizer": "e5",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 16,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 27396,
+      "input": 254237,
+      "output": 489,
+      "largestOutput": 51,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "byte",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2933,
+      "input": 433,
+      "output": 15,
+      "largestOutput": 15,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "byte",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 8327,
+      "input": 12372,
+      "output": 178,
+      "largestOutput": 72,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "byte",
+      "task": "all",
+      "complete": true,
+      "calls": 40,
+      "summaries": 13,
+      "overflows": 0,
+      "peak": 25554,
+      "input": 592971,
+      "output": 4287,
+      "largestOutput": 204,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "byte",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27807,
+      "input": 25307,
+      "output": 15,
+      "largestOutput": 15,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "byte",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 5,
+      "summaries": 1,
+      "overflows": 1,
+      "peak": 32822,
+      "input": 65710,
+      "output": 380,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "byte",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 23,
+      "summaries": 7,
+      "overflows": 1,
+      "peak": 32840,
+      "input": 352155,
+      "output": 2331,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "e5",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2674,
+      "input": 174,
+      "output": 4,
+      "largestOutput": 4,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "e5",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 4202,
+      "input": 3613,
+      "output": 73,
+      "largestOutput": 30,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "e5",
+      "task": "all",
+      "complete": true,
+      "calls": 28,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 25014,
+      "input": 300035,
+      "output": 857,
+      "largestOutput": 51,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "e5",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 9827,
+      "input": 7327,
+      "output": 4,
+      "largestOutput": 4,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "e5",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 11597,
+      "input": 25555,
+      "output": 73,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reserve-8k",
+      "tokenizer": "e5",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 16,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 24714,
+      "input": 216031,
+      "output": 489,
+      "largestOutput": 51,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2933,
+      "input": 433,
+      "output": 15,
+      "largestOutput": 15,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 8327,
+      "input": 12372,
+      "output": 178,
+      "largestOutput": 72,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "all",
+      "complete": true,
+      "calls": 31,
+      "summaries": 4,
+      "overflows": 0,
+      "peak": 29885,
+      "input": 569725,
+      "output": 2451,
+      "largestOutput": 204,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27807,
+      "input": 25307,
+      "output": 15,
+      "largestOutput": 15,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 4,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 29971,
+      "input": 66099,
+      "output": 380,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 18,
+      "summaries": 3,
+      "overflows": 0,
+      "peak": 30384,
+      "input": 342578,
+      "output": 1515,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2673,
+      "input": 173,
+      "output": 4,
+      "largestOutput": 4,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 4202,
+      "input": 3613,
+      "output": 73,
+      "largestOutput": 30,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "all",
+      "complete": true,
+      "calls": 28,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 28328,
+      "input": 350679,
+      "output": 857,
+      "largestOutput": 51,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 9826,
+      "input": 7326,
+      "output": 4,
+      "largestOutput": 4,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 11599,
+      "input": 25561,
+      "output": 73,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 15,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 28512,
+      "input": 253178,
+      "output": 438,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "byte",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2933,
+      "input": 433,
+      "output": 15,
+      "largestOutput": 15,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "byte",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 12422,
+      "input": 20562,
+      "output": 178,
+      "largestOutput": 72,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "byte",
+      "task": "all",
+      "complete": true,
+      "calls": 24,
+      "summaries": 10,
+      "overflows": 0,
+      "peak": 29177,
+      "input": 390287,
+      "output": 2886,
+      "largestOutput": 204,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "byte",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27807,
+      "input": 25307,
+      "output": 15,
+      "largestOutput": 15,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "byte",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 5,
+      "summaries": 2,
+      "overflows": 0,
+      "peak": 29662,
+      "input": 76847,
+      "output": 584,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "byte",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 14,
+      "summaries": 6,
+      "overflows": 0,
+      "peak": 29662,
+      "input": 247419,
+      "output": 1703,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "e5",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2670,
+      "input": 170,
+      "output": 4,
+      "largestOutput": 4,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "e5",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 5140,
+      "input": 5489,
+      "output": 73,
+      "largestOutput": 30,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "e5",
+      "task": "all",
+      "complete": true,
+      "calls": 15,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 25383,
+      "input": 171255,
+      "output": 462,
+      "largestOutput": 51,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "e5",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 9827,
+      "input": 7327,
+      "output": 4,
+      "largestOutput": 4,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "e5",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 12774,
+      "input": 27909,
+      "output": 73,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "8k",
+      "tokenizer": "e5",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 9,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 25097,
+      "input": 131267,
+      "output": 276,
+      "largestOutput": 51,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "byte",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2933,
+      "input": 433,
+      "output": 15,
+      "largestOutput": 15,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "byte",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 8327,
+      "input": 12372,
+      "output": 178,
+      "largestOutput": 72,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "byte",
+      "task": "all",
+      "complete": true,
+      "calls": 23,
+      "summaries": 9,
+      "overflows": 0,
+      "peak": 29177,
+      "input": 375078,
+      "output": 2681,
+      "largestOutput": 204,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "byte",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27807,
+      "input": 25307,
+      "output": 15,
+      "largestOutput": 15,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "byte",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 5,
+      "summaries": 1,
+      "overflows": 1,
+      "peak": 32822,
+      "input": 65710,
+      "output": 380,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "byte",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 17,
+      "summaries": 7,
+      "overflows": 1,
+      "peak": 32840,
+      "input": 264754,
+      "output": 1967,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "e5",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2671,
+      "input": 171,
+      "output": 4,
+      "largestOutput": 4,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "e5",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 4203,
+      "input": 3616,
+      "output": 73,
+      "largestOutput": 30,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "e5",
+      "task": "all",
+      "complete": true,
+      "calls": 15,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 24435,
+      "input": 160877,
+      "output": 460,
+      "largestOutput": 51,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "e5",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 9826,
+      "input": 7326,
+      "output": 4,
+      "largestOutput": 4,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "e5",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 11596,
+      "input": 25552,
+      "output": 73,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k",
+      "tokenizer": "e5",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 10,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 23914,
+      "input": 129881,
+      "output": 307,
+      "largestOutput": 51,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "byte",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2933,
+      "input": 433,
+      "output": 15,
+      "largestOutput": 15,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "byte",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 8327,
+      "input": 12372,
+      "output": 178,
+      "largestOutput": 72,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "byte",
+      "task": "all",
+      "complete": true,
+      "calls": 20,
+      "summaries": 5,
+      "overflows": 1,
+      "peak": 33210,
+      "input": 355005,
+      "output": 1865,
+      "largestOutput": 204,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "byte",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27807,
+      "input": 25307,
+      "output": 15,
+      "largestOutput": 15,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "byte",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 5,
+      "summaries": 1,
+      "overflows": 1,
+      "peak": 32822,
+      "input": 65710,
+      "output": 380,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "byte",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 14,
+      "summaries": 3,
+      "overflows": 2,
+      "peak": 33626,
+      "input": 235812,
+      "output": 1151,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "e5",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2671,
+      "input": 171,
+      "output": 4,
+      "largestOutput": 4,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "e5",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 4201,
+      "input": 3610,
+      "output": 73,
+      "largestOutput": 30,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "e5",
+      "task": "all",
+      "complete": true,
+      "calls": 14,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 28496,
+      "input": 179344,
+      "output": 409,
+      "largestOutput": 32,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "e5",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 9826,
+      "input": 7326,
+      "output": 4,
+      "largestOutput": 4,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "e5",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 11598,
+      "input": 25558,
+      "output": 73,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-same-reserve",
+      "tokenizer": "e5",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 9,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27364,
+      "input": 147339,
+      "output": 256,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2933,
+      "input": 433,
+      "output": 15,
+      "largestOutput": 15,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 8327,
+      "input": 12372,
+      "output": 178,
+      "largestOutput": 72,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "all",
+      "complete": true,
+      "calls": 21,
+      "summaries": 7,
+      "overflows": 0,
+      "peak": 31047,
+      "input": 335197,
+      "output": 2273,
+      "largestOutput": 204,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27807,
+      "input": 25307,
+      "output": 15,
+      "largestOutput": 15,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 5,
+      "summaries": 2,
+      "overflows": 0,
+      "peak": 29971,
+      "input": 69012,
+      "output": 584,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 14,
+      "summaries": 5,
+      "overflows": 0,
+      "peak": 31171,
+      "input": 234391,
+      "output": 1559,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2672,
+      "input": 172,
+      "output": 4,
+      "largestOutput": 4,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 4203,
+      "input": 3616,
+      "output": 73,
+      "largestOutput": 30,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "all",
+      "complete": true,
+      "calls": 15,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 24973,
+      "input": 158819,
+      "output": 460,
+      "largestOutput": 51,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 9827,
+      "input": 7327,
+      "output": 4,
+      "largestOutput": 4,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 11596,
+      "input": 25552,
+      "output": 73,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-8k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 10,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 24452,
+      "input": 127370,
+      "output": 307,
+      "largestOutput": 51,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "byte",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2933,
+      "input": 433,
+      "output": 15,
+      "largestOutput": 15,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "byte",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 8327,
+      "input": 12372,
+      "output": 178,
+      "largestOutput": 72,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "byte",
+      "task": "all",
+      "complete": true,
+      "calls": 28,
+      "summaries": 9,
+      "overflows": 0,
+      "peak": 29408,
+      "input": 457814,
+      "output": 2985,
+      "largestOutput": 204,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "byte",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27807,
+      "input": 25307,
+      "output": 15,
+      "largestOutput": 15,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "byte",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 5,
+      "summaries": 1,
+      "overflows": 1,
+      "peak": 32822,
+      "input": 65710,
+      "output": 380,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "byte",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 16,
+      "summaries": 4,
+      "overflows": 1,
+      "peak": 32840,
+      "input": 281564,
+      "output": 1476,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "e5",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2670,
+      "input": 170,
+      "output": 4,
+      "largestOutput": 4,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "e5",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 4202,
+      "input": 3613,
+      "output": 73,
+      "largestOutput": 30,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "e5",
+      "task": "all",
+      "complete": true,
+      "calls": 20,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 27604,
+      "input": 244837,
+      "output": 609,
+      "largestOutput": 51,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "e5",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 9830,
+      "input": 7330,
+      "output": 4,
+      "largestOutput": 4,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "e5",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 11597,
+      "input": 25555,
+      "output": 73,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k",
+      "tokenizer": "e5",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 12,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 26751,
+      "input": 182990,
+      "output": 366,
+      "largestOutput": 51,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "byte",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2933,
+      "input": 433,
+      "output": 15,
+      "largestOutput": 15,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "byte",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 8327,
+      "input": 12372,
+      "output": 178,
+      "largestOutput": 72,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "byte",
+      "task": "all",
+      "complete": true,
+      "calls": 25,
+      "summaries": 5,
+      "overflows": 1,
+      "peak": 33449,
+      "input": 439786,
+      "output": 2169,
+      "largestOutput": 204,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "byte",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27807,
+      "input": 25307,
+      "output": 15,
+      "largestOutput": 15,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "byte",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 5,
+      "summaries": 1,
+      "overflows": 1,
+      "peak": 32822,
+      "input": 65710,
+      "output": 380,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "byte",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 16,
+      "summaries": 3,
+      "overflows": 2,
+      "peak": 33860,
+      "input": 265841,
+      "output": 1272,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "e5",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2672,
+      "input": 172,
+      "output": 4,
+      "largestOutput": 4,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "e5",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 4200,
+      "input": 3607,
+      "output": 73,
+      "largestOutput": 30,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "e5",
+      "task": "all",
+      "complete": true,
+      "calls": 20,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 29181,
+      "input": 268015,
+      "output": 609,
+      "largestOutput": 51,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "e5",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 9826,
+      "input": 7326,
+      "output": 4,
+      "largestOutput": 4,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "e5",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 11599,
+      "input": 25561,
+      "output": 73,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-same-reserve",
+      "tokenizer": "e5",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 11,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27744,
+      "input": 181994,
+      "output": 315,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2933,
+      "input": 433,
+      "output": 15,
+      "largestOutput": 15,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 8327,
+      "input": 12372,
+      "output": 178,
+      "largestOutput": 72,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "all",
+      "complete": true,
+      "calls": 24,
+      "summaries": 4,
+      "overflows": 1,
+      "peak": 33449,
+      "input": 398255,
+      "output": 1965,
+      "largestOutput": 204,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27807,
+      "input": 25307,
+      "output": 15,
+      "largestOutput": 15,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 4,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 29971,
+      "input": 66099,
+      "output": 380,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "byte",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 15,
+      "summaries": 3,
+      "overflows": 1,
+      "peak": 34267,
+      "input": 261059,
+      "output": 1272,
+      "largestOutput": 204,
+      "previousDetailVisibleAtAnswer": false,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 2673,
+      "input": 173,
+      "output": 4,
+      "largestOutput": 4,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 4199,
+      "input": 3604,
+      "output": 73,
+      "largestOutput": 30,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "all",
+      "complete": true,
+      "calls": 20,
+      "summaries": 1,
+      "overflows": 0,
+      "peak": 29178,
+      "input": 267955,
+      "output": 609,
+      "largestOutput": 51,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "warm-short",
+      "complete": true,
+      "calls": 1,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 9827,
+      "input": 7327,
+      "output": 4,
+      "largestOutput": 4,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "warm-tail",
+      "complete": true,
+      "calls": 3,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 11597,
+      "input": 25555,
+      "output": 73,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    },
+    {
+      "policy": "4k-then-6k-reduced-tail",
+      "tokenizer": "e5",
+      "task": "warm-all",
+      "complete": true,
+      "calls": 11,
+      "summaries": 0,
+      "overflows": 0,
+      "peak": 27745,
+      "input": 182005,
+      "output": 315,
+      "largestOutput": 31,
+      "previousDetailVisibleAtAnswer": true,
+      "outputCaps": [
+        2500
+      ]
+    }
+  ]
+}

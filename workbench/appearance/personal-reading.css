@@ -1,0 +1,24 @@
+/* Optional companion to the vault's Isinglass theme. */
+.workspace-leaf-content[data-type="file-explorer"] .nav-file-title,
+.workspace-leaf-content[data-type="file-explorer"] .nav-folder-title {
+  border-radius: 6px;
+  padding-block: 4px;
+}
+.workspace-leaf-content[data-type="file-explorer"] .nav-file-title.is-active {
+  background: color-mix(in srgb, var(--text-accent) 13%, var(--background-primary));
+  box-shadow: inset 2px 0 var(--text-accent);
+}
+.workspace-tab-header.is-active .workspace-tab-header-inner-title { font-weight: 600; }
+.markdown-reading-view .markdown-rendered :is(h2, h3) { text-wrap: pretty; }
+.markdown-reading-view .markdown-rendered blockquote {
+  border-inline-start: 3px solid color-mix(in srgb, var(--text-accent) 55%, var(--background-modifier-border));
+  padding-inline-start: 1em;
+}
+.workspace-leaf-content[data-type="learning-workbench-study"] .lw-selection-card {
+  background: var(--background-primary-alt);
+  border-radius: 12px;
+}
+.workspace-leaf-content[data-type="learning-workbench-study"] :is(button,summary):focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}

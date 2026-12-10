@@ -1,0 +1,104 @@
+/* @settings
+name: Isinglass Glass Tint
+id: isinglass-glass-tint-settings
+settings:
+  -
+    id: isinglass-glass-tint
+    title: Glass colour
+    description: Choose a restrained low-saturation tint for Isinglass surfaces.
+    type: class-select
+    allowEmpty: false
+    default: ig-tint-macos-blue-gray
+    options:
+      -
+        label: macOS blue-gray
+        value: ig-tint-macos-blue-gray
+      -
+        label: Soft lavender
+        value: ig-tint-soft-lavender
+      -
+        label: Soft teal
+        value: ig-tint-soft-teal
+      -
+        label: Warm gray
+        value: ig-tint-warm-gray
+      -
+        label: Custom
+        value: ig-tint-custom
+  -
+    id: ig-custom-h
+    title: Custom hue
+    description: Colour position from 0 to 360. Blue is around 210, teal 165, purple 270, and warm gray 35.
+    type: variable-number-slider
+    default: 210
+    min: 0
+    max: 360
+    step: 1
+  -
+    id: ig-custom-s
+    title: Custom saturation
+    description: Keep between 8% and 22% for a restrained frosted-glass appearance.
+    type: variable-number-slider
+    default: 18
+    min: 0
+    max: 30
+    step: 1
+    format: "%"
+*/
+
+/* Default: restrained macOS-style blue-gray glass tint. */
+body.theme-light {
+  --ig-h: 210;
+  --ig-s: 18%;
+}
+
+body.theme-dark {
+  --ig-h: 212;
+  --ig-s: 16%;
+}
+
+body.ig-tint-macos-blue-gray.theme-light {
+  --ig-h: 210;
+  --ig-s: 18%;
+}
+
+body.ig-tint-macos-blue-gray.theme-dark {
+  --ig-h: 212;
+  --ig-s: 16%;
+}
+
+body.ig-tint-soft-lavender.theme-light {
+  --ig-h: 265;
+  --ig-s: 18%;
+}
+
+body.ig-tint-soft-lavender.theme-dark {
+  --ig-h: 268;
+  --ig-s: 16%;
+}
+
+body.ig-tint-soft-teal.theme-light {
+  --ig-h: 165;
+  --ig-s: 16%;
+}
+
+body.ig-tint-soft-teal.theme-dark {
+  --ig-h: 170;
+  --ig-s: 14%;
+}
+
+body.ig-tint-warm-gray.theme-light {
+  --ig-h: 35;
+  --ig-s: 14%;
+}
+
+body.ig-tint-warm-gray.theme-dark {
+  --ig-h: 30;
+  --ig-s: 12%;
+}
+
+body.ig-tint-custom.theme-light,
+body.ig-tint-custom.theme-dark {
+  --ig-h: var(--ig-custom-h);
+  --ig-s: var(--ig-custom-s);
+}

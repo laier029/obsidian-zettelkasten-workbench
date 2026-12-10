@@ -1,0 +1,73 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "project": "四张模拟卡、空共享记忆，每题独立聊天",
+  "results": [
+    {
+      "id": "recall-with-different-words",
+      "question": "我的评估名单没参加拟合，可里面的邮件在另一份名单也出现过。我以前记过什么值得重看的？",
+      "answer": "根据你提到的情况，我沿用前文已确认最切题的永久观点卡片 `N-88d4e1d1f51fe7c7`（《两份名单里会不会出现同一件事》），调用了 `learning_read_basis` 追溯了当时所采用的 Literature 记录。\n\n以下是当时实际读到的文献记录及其相关性说明：\n\n1. **[N-a8dc5a04cf208873]**：《数据集：拆分原始数据集》- 章节：*同一封邮件出现在两个集合*\n   * **相关性**：非常切题。它指出即使行号不同、表面看起来是不同的样本，也可能是同一封信。复现或评估时必须进行跨集合的内容比对，仅仅在同一张表内去重是不够的。\n   * **读者原话/思考 (text)**：“行号不同也可能是同一封信。复现时要跨集合比对内容，同一张表里去重还不够。”\n   * **所引原文 (quotes)**：“移除其中与训练样本重复的示例。”\n\n2. **[N-7540bb58cb314c46]**：《数据集：拆分原始数据集》- 章节：*同一封邮件出现在两个集合*\n   * **相关性**：同样高度相关。它记录了当评估集与训练集存在重复邮件时，可能导致评估指标（如准确率）虚高，误以为模型泛化能力极好。\n   * **读者原话/思考 (text)**：“99% 和 99%。我第一眼还以为这就叫泛化得好。原来打乱过也会有见过的邮件。”\n   * **所引原文 (quotes)**：“训练与测试准确率都到了 99%，后来才发现同一封邮件被重复收录。”",
+      "session": "session-f97fdee623de4424bde3f722660eacb0",
+      "calls": [
+        "learning_read_project",
+        "learning_read_note",
+        "learning_read_note",
+        "learning_read_note",
+        "learning_read_note",
+        "learning_read_basis"
+      ],
+      "readBlocks": [
+        "idea-eval-duplicates",
+        "idea-eval-holdout",
+        "idea-eval-size",
+        "idea-eval-coverage",
+        "ann-google-05",
+        "ann-google-06"
+      ],
+      "citedBlocks": [
+        "idea-eval-duplicates",
+        "ann-google-05",
+        "ann-google-06"
+      ],
+      "search": [],
+      "preparedWrites": 0,
+      "readGold": true,
+      "citedGold": true
+    },
+    {
+      "id": "cross-source",
+      "question": "阅读 Google 的数据拆分一节时想到：反复试方案，最后那次分数还能有多独立？另一份材料里有没有我记过的类似问题？",
+      "answer": "在你提到的“数据集：拆分原始数据集”这类关于 Google 数据拆分的讨论中，项目记忆里确实存有一张非常相关的永久观点卡：**[N-96789a569e095db5] 看过的成绩单还能留作最后一次检验吗**。\n\n以下是当时记录的内容以及它所依据的两份 Literature 记录：\n\n### 1. 永久观点卡\n* **卡片 ID**：`N-96789a569e095db5`\n* **标题**：看过的成绩单还能留作最后一次检验吗\n* **本人思考 (text)**：只要我看过一份留出数据的成绩，并依照它改过方案，就应记下这次使用，再决定它还能承担什么评估任务。\n* **关联属性**：“待检验问题”中提到：“比较两条选模流程：一条只按验证集改参数，另一条每次查看最终成绩后继续改。最后该用哪份数据做独立检查？”\n\n---\n\n### 2. 该观点所依据的 Literature 记录\n根据 `learning_read_basis` 读取到的依据，该卡片共引用了两条文献记录：\n\n* **[N-c41df5ce0484f9af] 模型选择与泛化（教学改写） · 为选择模型留一份验证数据**\n  * **读者原话 / 总结 (text)**：我在笔记上给选层数的那张表标“开发用”。以后别拿它作最终成绩。\n  * **引用的原文 (quotes)**：`可以用一份验证数据来选择隐藏层数等设置。`\n\n* **[N-25fa10401db9a21b] 数据集：拆分原始数据集 · 反复依据评估结果改模型**\n  * **读者原话 / 总结 (text)**：我没用考题训练，但我看了成绩又回去改参数。这样考题也间接帮我选了方案。\n  * **引用的原文 (quotes)**：`如果每次看完测试成绩就修改特征或超参数，测试样本的特点也会影响最终方案。`\n\n---\n\n### 我的推断与对照\n你刚才的疑问——*“反复试方案，最后那次分数还能有多独立？”*——与上述永久卡及其中引用的 `[N-25fa10401db9a21b]` 思考高度一致：如果你在评估过程中**反复依据某份数据的成绩去调整和优化方案（即使没有直接用它来训练参数），该数据的信息也已经“泄漏”到了模型中**。最后那次得到的分数，其独立性会受到严重削弱，不能再视为完全未被污染的盲测或独立终审标准。",
+      "session": "session-ba9934ec30d845b8849eb0527ae68bdc",
+      "calls": [
+        "learning_read_project",
+        "learning_read_note",
+        "learning_search_notes",
+        "learning_read_basis"
+      ],
+      "readBlocks": [
+        "idea-eval-holdout",
+        "ann-d2l-07",
+        "ann-google-03"
+      ],
+      "citedBlocks": [
+        "idea-eval-holdout",
+        "ann-d2l-07",
+        "ann-google-03"
+      ],
+      "search": [
+        {
+          "query": "拆分",
+          "ids": [
+            "N-cdf9e3f034c33493",
+            "N-fb4a6009d6bac876",
+            "N-6f0b5e7329edc0a1"
+          ],
+          "mode": "semantic"
+        }
+      ],
+      "preparedWrites": 0,
+      "readGold": true,
+      "citedGold": true
+    }
+  ]
+}
