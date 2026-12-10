@@ -8,9 +8,11 @@ The worked case asks which two Literature entries a permanent card currently ado
 
 **Environment.** The reference platform is macOS on Apple Silicon with standalone Node.js 24.22.3 and pnpm 11.25.0. Install Node and put it first on your shell's PATH; run `npm install --global pnpm@11.25.0` to obtain the reference package manager. The root lockfile pins DSH and its SDK/tools at 0.2.2-rc.5. The second lockfile pins the plugin build, parser and test dependencies. Use a local path where the process can create files. First-time installation needs internet access to the npm registry. DSH uses native platform packages; a cross-platform run on a different operating system is not part of the reported experiment.
 
-From a fresh checkout, run:
+From a clean directory, clone the public repository and run the following commands. For the exact manuscript snapshot, check out the revision printed in the report before installation.
 
 ```sh
+git clone https://github.com/laier029/obsidian-zettelkasten-workbench.git
+cd obsidian-zettelkasten-workbench
 node --version
 pnpm --version
 pnpm install --frozen-lockfile
@@ -34,6 +36,16 @@ withVersionRule: 3/3 archived answers passed
 ```
 
 The [frozen Gemini record](evaluation/learning-simulation/growth-cycle-sample.json) contains the question, model name, tool events and responses. Re-scoring does not issue new model calls. The three stages form one scripted learning episode, not three independent trials. A fourth, separately archived child-edit probe exercises exact quotation after an edit; it is outside the three-state table.
+
+### Inputs, expected outputs and checkpoints
+
+| Component | Where it comes from | Needed for the main table |
+| --- | --- | --- |
+| Source passages and simulated notes | [Bundled teaching adaptations, attributions and card seeds](example/learning-simulation) | Yes. The runner builds a new vault from these files. |
+| Historical responses | [Archived Gemini answers, calls and receipts](evaluation/learning-simulation/growth-cycle-sample.json) | Yes. The runner reads the archive and calculates the reported passes against the new vault. |
+| Trained weights or a Gemini key | No model was trained for this project. Gemini is hosted. Optional E5 weights are pinned below. | No. A key is only for new live calls; E5 is only for semantic retrieval. |
+
+A zero exit status means the expected file states and both archived score sequences matched. The final lines above identify the two runs. A run with a nonzero exit status should be reported as a reproduction failure. The independent scorer reconstructs parent and child IDs and checks each archived answer and trace. The live runner additionally checks that no write was proposed; the archived JSON does not include a separate write-proposal log.
 
 ### Optional live rerun
 
