@@ -2,7 +2,7 @@
 
 A desktop Obsidian workbench for reading Markdown, PDF and EPUB, keeping source-linked Literature notes and revising permanent claims. Readers write their judgments and choose their evidence. A separate chat plugin connects to DeepSeek Harness (DSH) for questions, retrieval, draft edits and requests to change a note. The interface and synthetic learning materials are in Chinese. This repository accompanies a DASE7506 course project.
 
-[Read the full English report (PDF)](docs/report/paper.pdf) · [Editable manuscript and diagrams](docs/report/) · [A real diffusion-model reading example](example/diffusion-reading/)
+[Read the full English report (PDF)](docs/report/paper.pdf) · [Editable manuscript and diagrams](docs/report/) · [Complete diffusion tutorial and my 61 reading records](example/diffusion-reading/)
 
 ## A reading session in Obsidian
 
@@ -20,7 +20,7 @@ The following screenshots show the current trial vault in desktop Obsidian. They
 
 ![Permanent claim about aggregate and subgroup inventory risk, with evidence links to two reading records](docs/screenshots/permanent-claim.png)
 
-For an example from the author's own reading, open the [diffusion-model material and Literature notes](example/diffusion-reading/). It contains two notes from one chapter, on the U-Net in DDPM and on training considerations, with links to the original tutorial.
+Open the [complete diffusion reading notebook](example/diffusion-reading/) to explore all 14 chapters in my vault and the 61 Literature entries I saved across the first 11. The chapter index links to the full tutorial on GitHub, the author's reading pages and my notes. It also includes the three upstream appendices and instructions for opening the material with its annotations in Obsidian. Section VI of the report highlights two entries from chapter 2.
 
 ## Reproduce the paper's case
 
