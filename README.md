@@ -2,13 +2,33 @@
 
 A desktop Obsidian workbench for reading Markdown, PDF and EPUB, keeping source-linked Literature notes and revising permanent claims. Readers write their judgments and choose their evidence. A separate chat plugin connects to DeepSeek Harness (DSH) for questions, retrieval, draft edits and requests to change a note. The interface and synthetic learning materials are in Chinese. This repository accompanies a DASE7506 course project.
 
+[Read the full English report (PDF)](docs/report/paper.pdf) · [Editable manuscript and diagrams](docs/report/) · [A real diffusion-model reading example](example/diffusion-reading/)
+
+## A reading session in Obsidian
+
+The following screenshots show the current trial vault in desktop Obsidian. They follow a sample inventory study from a reader's annotation to a saved claim. The separate case used for scoring is described below.
+
+**Read and annotate.** The chapter outline stays on the left, the original passage in the middle and Literature entries in the right margin. Expand an entry to see the figures it quotes.
+
+![Reading view with a chapter outline, the inventory passage and two marginal notes, including four source figures](docs/screenshots/reading-margins.png)
+
+**Ask about the passage.** In this saved DSH conversation, a follow-up uses an earlier note and a new selection. The references beneath the reply identify the attachments the agent read.
+
+![DSH conversation answering a follow-up question with links to the note and inventory source used](docs/screenshots/chat-citations.png)
+
+**Keep a judgment.** The permanent-claim view shows the reader's conclusion alongside its two adopted records. Each evidence link opens a specific Literature entry.
+
+![Permanent claim about aggregate and subgroup inventory risk, with evidence links to two reading records](docs/screenshots/permanent-claim.png)
+
+For an example from the author's own reading, open the [diffusion-model material and Literature notes](example/diffusion-reading/). It contains two notes from one chapter, on the U-Net in DDPM and on training considerations, with links to the original tutorial.
+
 ## Reproduce the paper's case
 
 The worked case asks which two Literature entries a permanent card currently adopts. A simulated reader adds a new observation, substitutes it for one old link and then undoes that substitution. A reviewer can regenerate the files and re-score the archived model responses without Obsidian, an API key or a model checkpoint.
 
 **Environment.** The reference platform is macOS on Apple Silicon with standalone Node.js 24.22.3 and pnpm 11.25.0. Install Node and put it first on your shell's PATH; run `npm install --global pnpm@11.25.0` to obtain the reference package manager. The root lockfile pins DSH and its SDK/tools at 0.2.2-rc.5. The second lockfile pins the plugin build, parser and test dependencies. Use a local path where the process can create files. First-time installation needs internet access to the npm registry. DSH uses native platform packages; a cross-platform run on a different operating system is not part of the reported experiment.
 
-From a clean directory, clone the public repository and run the following commands. For the exact manuscript snapshot, check out the revision printed in the report before installation.
+From a clean directory, clone the public repository and run the following commands. The implementation and simulated inputs used for the tables are pinned at `b5c7877f8dce`. The current branch includes the revised manuscript, additional scoring instructions and the real reading example.
 
 ```sh
 git clone https://github.com/laier029/obsidian-zettelkasten-workbench.git
@@ -36,6 +56,21 @@ withVersionRule: 3/3 archived answers passed
 ```
 
 The [frozen Gemini record](evaluation/learning-simulation/growth-cycle-sample.json) contains the question, model name, tool events and responses. Re-scoring does not issue new model calls. The three stages form one scripted learning episode, not three independent trials. A fourth, separately archived child-edit probe exercises exact quotation after an edit; it is outside the three-state table.
+
+### Reproduce the revised report's other results
+
+After the two frozen installs above, run from the repository root:
+
+```sh
+(cd workbench && node --import tsx ../evaluation/learning-simulation/growth-cycle.ts --child-edit)
+python3 evaluation/report/verify_case.py . --rows
+(cd workbench && node --import tsx ../evaluation/learning-simulation/draft-fields.ts)
+```
+
+- **Section V.D — current words inside an unchanged link.** The first command rebuilds a state where only the cited entry changes. The Python 3 scorer reads the frozen replies and checks both citations and both strings. In the fourth archived turn, both IDs were correct and only B was copied verbatim. In A, the model changed two inner quotation marks. Always returning the first pair of IDs would agree in two of the three earlier states.
+- **Table IV — editing a draft without losing the reader's words.** The last command replays two sets of archived Gemini outputs through the same editor. The single JSON proposal meets 2/6 expected outcomes, and the DSH sequence meets 6/6. The completed outputs used 6 and 20 model responses respectively. The six requests share one starting draft. See the [field-level results and call counts](evaluation/report/draft-replay-summary.json).
+
+These commands use public simulated files and archived model outputs. The [scoring guide](evaluation/report/CASE-REPLAY.md) explains how the receipts are checked. The [real reading example](example/diffusion-reading/) illustrates the note format independently of those results.
 
 ### Inputs, expected outputs and checkpoints
 
