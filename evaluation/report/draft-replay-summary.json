@@ -1,0 +1,180 @@
+{
+  "sourceCommit": "b5c7877f8dcef984e967fc97dd1408738399ddfb",
+  "input": "evaluation/learning-simulation/draft-fields-sample.json",
+  "check": "From workbench/: node --import tsx ../evaluation/learning-simulation/draft-fields.ts",
+  "mode": "Archived model replies and events replayed into the checked-out host. No live model request. Related conditions, shared initial draft. The initial HTTP 429 has no reported complete cost.",
+  "totalsForCompletedOutputs": {
+    "one-shot": {
+      "conditionsPassed": 2,
+      "conditions": 6,
+      "requests": 6,
+      "inputTokens": 1725,
+      "outputTokens": 463,
+      "toolCalls": 0
+    },
+    "agent": {
+      "conditionsPassed": 6,
+      "conditions": 6,
+      "requests": 20,
+      "inputTokens": 12911,
+      "outputTokens": 763,
+      "toolCalls": 14
+    }
+  },
+  "conditions": [
+    {
+      "arm": "one-shot",
+      "task": "只解释",
+      "passed": true,
+      "cost": {
+        "requests": 1,
+        "inputTokens": 274,
+        "outputTokens": 76,
+        "toolCalls": 0
+      }
+    },
+    {
+      "arm": "agent",
+      "task": "只解释",
+      "passed": true,
+      "cost": {
+        "requests": 2,
+        "inputTokens": 1101,
+        "outputTokens": 64,
+        "toolCalls": 1
+      }
+    },
+    {
+      "arm": "one-shot",
+      "task": "追加摘录",
+      "passed": false,
+      "cost": {
+        "requests": 1,
+        "inputTokens": 277,
+        "outputTokens": 56,
+        "toolCalls": 0
+      }
+    },
+    {
+      "arm": "agent",
+      "task": "追加摘录",
+      "passed": true,
+      "status": "applied",
+      "receipt": {
+        "addedQuotes": 1
+      },
+      "cost": {
+        "requests": 3,
+        "inputTokens": 1834,
+        "outputTokens": 118,
+        "toolCalls": 2
+      }
+    },
+    {
+      "arm": "one-shot",
+      "task": "替换思考",
+      "passed": true,
+      "status": "applied",
+      "receipt": {
+        "thoughtChanged": true
+      },
+      "cost": {
+        "requests": 1,
+        "inputTokens": 280,
+        "outputTokens": 61,
+        "toolCalls": 0
+      }
+    },
+    {
+      "arm": "agent",
+      "task": "替换思考",
+      "passed": true,
+      "status": "applied",
+      "receipt": {
+        "thoughtChanged": true
+      },
+      "cost": {
+        "requests": 3,
+        "inputTokens": 1820,
+        "outputTokens": 70,
+        "toolCalls": 2
+      }
+    },
+    {
+      "arm": "one-shot",
+      "task": "复合指令",
+      "passed": false,
+      "cost": {
+        "requests": 1,
+        "inputTokens": 297,
+        "outputTokens": 81,
+        "toolCalls": 0
+      }
+    },
+    {
+      "arm": "agent",
+      "task": "复合指令",
+      "passed": true,
+      "status": "applied",
+      "receipt": {
+        "thoughtChanged": true,
+        "addedQuotes": 1
+      },
+      "cost": {
+        "requests": 4,
+        "inputTokens": 2773,
+        "outputTokens": 197,
+        "toolCalls": 3
+      }
+    },
+    {
+      "arm": "one-shot",
+      "task": "延迟期间手改",
+      "passed": false,
+      "cost": {
+        "requests": 1,
+        "inputTokens": 299,
+        "outputTokens": 116,
+        "toolCalls": 0
+      }
+    },
+    {
+      "arm": "agent",
+      "task": "延迟期间手改",
+      "passed": true,
+      "status": "conflict",
+      "cost": {
+        "requests": 4,
+        "inputTokens": 2720,
+        "outputTokens": 206,
+        "toolCalls": 3
+      }
+    },
+    {
+      "arm": "one-shot",
+      "task": "已摘过相同位置",
+      "passed": false,
+      "cost": {
+        "requests": 1,
+        "inputTokens": 298,
+        "outputTokens": 73,
+        "toolCalls": 0
+      }
+    },
+    {
+      "arm": "agent",
+      "task": "已摘过相同位置",
+      "passed": true,
+      "status": "applied",
+      "receipt": {
+        "addedQuotes": 0
+      },
+      "cost": {
+        "requests": 4,
+        "inputTokens": 2663,
+        "outputTokens": 108,
+        "toolCalls": 3
+      }
+    }
+  ]
+}
