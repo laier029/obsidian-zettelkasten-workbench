@@ -20,7 +20,7 @@ The following screenshots show the current trial vault in desktop Obsidian. They
 
 ![Permanent claim about aggregate and subgroup inventory risk, with evidence links to two reading records](docs/screenshots/permanent-claim.png)
 
-Open the [complete diffusion reading notebook](example/diffusion-reading/) to explore all 14 chapters in my vault and the 61 Literature entries I saved across the first 11. The chapter index links to the full tutorial on GitHub, the author's reading pages and my notes. It also includes the three upstream appendices and instructions for opening the material with its annotations in Obsidian. Section VI of the report highlights two entries from chapter 2.
+For a real reading example, see the [diffusion-model notebook and its Literature entries](example/diffusion-reading/).
 
 ## Reproduce the paper's case
 
