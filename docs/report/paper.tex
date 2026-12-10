@@ -1,0 +1,227 @@
+\documentclass[conference,onecolumn,10pt,a4paper]{IEEEtran}
+\usepackage{graphicx,booktabs,iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\fi
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Keeping My Own Judgments: A Source-Linked Agent Workbench for Zettelkasten Learning in Obsidian},pdfauthor={Lai Weiran},pdfsubject={DASE7506 final research project}}
+\linespread{1.075}
+\pagestyle{plain}
+\begin{document}
+\title{Keeping My Own Judgments: A Source-Linked Agent Workbench for Zettelkasten Learning in Obsidian}
+\author{\IEEEauthorblockN{Lai Weiran}\IEEEauthorblockA{The University of Hong Kong}}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+A reader can revise a personal claim or the notes it cites while a conversation about it is still open. How should a learning agent respond when the conversation remembers one state and the reader's files now express another? I built an Obsidian workbench in which readers annotate Markdown, PDF and EPUB sources, retain their own reflections, and choose which records a permanent claim adopts. A DeepSeek Harness (DSH) plugin binds model requests to the selected passage, claim and current note versions. The host resolves links, checks edits and returns evidence of the operations performed. In one scripted case, a simulated reader replaced one of a claim's two evidence links and undid the change. The initial Gemini run verified the pair at one of three successive states. A second run, instructed to reread a versioned target, verified it at all three. A separate probe edited only a cited entry. The reply identified the correct records but failed a verbatim-text check. Reading-draft cases examine what the agent preserves when it edits a quotation and a reflection together. The release includes the code, synthetic materials and archived responses at \url{https://github.com/laier029/obsidian-zettelkasten-workbench}.
+\end{abstract}
+\begin{IEEEkeywords}
+LLM agents, personal knowledge management, provenance, Obsidian, Zettelkasten
+\end{IEEEkeywords}
+
+\section{Introduction}
+In October, I wanted to make a place where I could study a few subjects for years. If I returned to an investment argument or an idea about visual composition, I wanted to find what I had thought the first time and understand what had changed my mind. With my limited programming background, I would previously have looked for an existing tool and adjusted my habits to it. This course gave me the opportunity to build one and examine how an agent would actually participate in my reading.
+
+I discovered Obsidian while exploring Karpathy's LLM Wiki, a design in which a person selects material and asks questions while a model maintains linked pages~\cite{wiki}. I liked the prospect of returning to a well-organized topic. I also knew something about my own habits: I can read a convincing synthesis and only later discover that I cannot explain the argument in my own words. Zettelkasten offered a way to keep individual thoughts addressable and relate them over time~\cite{zettel}. I adopted a practical distinction. A \emph{Literature entry} records what I noticed at a particular passage. A \emph{permanent claim} states a judgment I am prepared to reconsider.
+
+For this workbench, the reader decides when an observation becomes a claim and when another entry counts as evidence for it. A useful assistant should still do the clerical work: recover the relevant passage, copy the requested words and locate earlier entries. The engineering question is how to give an agent that freedom while keeping each action tied to the reader's current records. Two requests illustrate the difference. “Have I noticed something similar?” invites a search over possible connections. “What did I cite for this claim?” has an answer already committed to a particular block in a file.
+
+I built the system around this distinction. Each marginal annotation is also an independently addressable reading record. The chat can propose a connection or a change, and the host can check a claim about stored evidence by following links, reading the destinations and recording what was returned. The evaluation follows one claim across edits, then examines a stricter quotation request and the earlier step of editing a draft. This makes errors visible at the point where they would affect the reader.
+
+\section{System Overview}
+\subsection{User operations and system boundary}
+The workbench runs in desktop Obsidian. Its primary path is short: open a Markdown, PDF or EPUB source, select text, optionally ask about the selection, and save a quotation or a reflection in the reading margin. A secondary path starts when the reader compares entries, writes or revises a permanent claim, and selects the entries it adopts. The first path can end with a question or a copied number. No claim is required to save a reading record.
+
+The implementation comprises two Obsidian plugins and one external DSH learning plugin~\cite{dsh}. The reading plugin handles source adapters, the material registry, the Literature editor, the permanent-claims view and vault writes. The chat plugin presents conversations, captures attachments and displays tool results as links. A Node.js worker runs the external harness and the selected model connection. Figure~\ref{fig:architecture} shows the interfaces. The vault holds the durable content. The backend receives a turn-specific representation of the parts it can address.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{architecture.pdf}
+\caption{System boundary. The two desktop plugins connect reader actions to vault objects. The external agent receives the current reading context and returns tool results or proposed edits. The desktop host resolves destinations and applies authorized changes.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{One request across the process boundary}
+A reader selects a permanent claim and asks which records it cites. The chat plugin obtains a vault catalog from the workbench and passes the question, selected target and current records to the worker. The runtime writes a temporary catalog for this turn. The learning plugin reads that catalog when the model requests a note or follows its links. Successful tool events identify the parent claim and the entries actually opened. The chat uses those IDs to display clickable receipts. A model-generated title alone supplies no destination.
+
+This design establishes two times at which correctness can be checked. A basis answer describes the catalog assembled for that turn. An editor can still change a file while the answer is being generated. A durable edit therefore has a second check immediately before application. Section IV describes that check and what happens when it fails.
+
+\section{Representing a Zettelkasten in Obsidian}
+\subsection{Material identity and the unit of annotation}
+A reader may want to copy a number and question an argument on the same page. The representation must preserve the source wording and the reader’s response independently. The system therefore distinguishes three objects. A material is a registered reading unit containing one or more source files and their sections. A Literature entry records one encounter with that material. A permanent claim expresses a judgment the reader expects to revisit across materials. A topic groups materials by domain. These objects have different lifetimes: moving to another chapter changes the reading location, saving a reflection creates an entry, and revising a claim can change which entries it adopts as evidence.
+
+Registering a material creates a Markdown material card and a companion Literature.md. Their YAML types are learning-material and literature-note respectively. The card's YAML front matter declares its type, title and material ID. A machine-readable comment stores source IDs and paths, ordered sections, topic paths and the location of the Literature file. This lets the workbench rebuild its material registry from the vault. The Literature file declares its own type, its parent material ID and a clickable link to the material card. Within that file, each saved entry has a persistent block ID. Its section groups entries for reading; its block identifies the particular entry for citation. A reader's text can stand alone, as can an excerpt with its source. Quoted passages have individual locators, and an optional AI explanation occupies a separately labeled callout. The reader margin and the standalone Markdown view render the same records. Saving an entry in the margin therefore requires no synchronization with a second annotation database.
+
+\begin{table}[!htbp]
+\caption{Meaning and scope of a vault reference. The generated block name is shown in abbreviated form.}
+\label{tab:objects}\centering\small
+\begin{tabular}{@{}p{.17\linewidth}p{.35\linewidth}p{.40\linewidth}@{}}
+\toprule
+Object & Representation & What identifies the destination \\
+\midrule
+Material & Material card with YAML and a managed comment & \texttt{learning\_workbench\_id} identifies the registered unit. A source ID and format locator select a passage within it. \\
+Literature & Shared \texttt{Literature.md}, one block per saved encounter & The file's \texttt{material\_id} identifies the parent. An entry anchor such as \texttt{ann-google-03} selects a reflection and its attributed quotations. \\
+Permanent claim & Markdown claim block with a list of adopted links & A file path and claim anchor address the judgment. Each adopted link addresses a particular Literature block. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{From a saved quotation to its original passage}
+Each source adapter implements selection capture, opening and resolution, outline extraction, and text extraction. A locator combines a source ID with format-specific coordinates. For Markdown it stores a path, character offsets, the selected text and neighboring text, with a block or heading when available. For PDF it stores the page and, when available, a range in the PDF text layer or rectangles on that page. For EPUB it stores a Canonical Fragment Identifier (CFI), with spine or chapter information when available. This preserves the original document while giving chat and the reader a common navigation interface.
+
+The interface distinguishes a saved excerpt from text verified against the current source. A page link can reopen a PDF even when it cannot identify one sentence. For Markdown, the resolver can use offsets, surrounding text and Obsidian's block or heading metadata to locate a passage after an edit. When checking an exact quotation, it rereads the file and verifies the text at the resolved location. An ambiguous block, an altered sentence or insufficient location information can leave the quotation unverified. The result preserves the saved excerpt and the available level of navigation.
+
+\subsection{The claim block is the unit of revision}
+A managed claim has a block anchor in a permanent Markdown note. Immediately below it, a labeled line holds the links that the reader adopted. For example, \texttt{[[Folder/Literature\#\textasciicircum ann-google-03]]} points to one Literature entry using Obsidian's block-link syntax~\cite{obs}. The file can contain another claim with a different evidence list. A YAML tag describes the whole file. General outgoing links and earlier evidence saved in a folded revision record have separate places in the note. This lets the parser answer “what does this claim cite today?” even when the same page also contains yesterday's sources.
+
+A card may start with an empty evidence list. When an entry is adopted, the host resolves the file and block, adds a missing anchor to an eligible older record, and suppresses repeat links to the same destination. It reports unresolved destinations when shortened paths or targets are ambiguous. Revising a claim preserves its anchor while recording the previous wording and evidence.
+
+The reading view combines an outline, the original and marginal entries. The permanent-claims view exposes the selected claim, linked evidence and revisions. An optional topic Wiki groups saved claims under questions and links back to the saved text. Opening a group changes how claims are presented. Changes to the claims themselves use the note-writing interface. The independent chat plugin exchanges typed requests with the reading workbench through Obsidian workspace events, including requests to read a draft, locate an original and prepare a note change. Both interfaces can consequently address the same Markdown block.
+
+\section{Agent Architecture and Execution}
+\subsection{Binding a request to the current reading context}
+“Copy this sentence into the margin” refers to both a source selection and an editor that the model cannot see. At send time, the desktop chat controller binds the selection to an attachment ID such as R1 and records its vault target. For a draft-bound conversation it also identifies the material and entry, reads the draft fields and takes a version snapshot. For vault queries the host assembles a local catalog of addressable Literature entries, permanent claims and ordinary notes. A catalog record carries a note ID, type, current text and version, and any quotations, origins or adopted links. The prompt describes the available attachments and the task. The catalog stays on the tool side of the process boundary; the model can request entries by ID. A search returns candidate IDs, kinds and titles; opening a candidate supplies its text.
+
+The controller launches a Node.js worker and exchanges JSON through standard input and output. The worker starts DeepSeek Harness (DSH) with its minimal SDK profile, resumes or creates the conversation, and registers one learning plugin against the current request. Available tools depend on the attachment, draft, project and catalog. A draft-bound chat can edit that draft; a vault chat with a catalog can prepare formal note changes. The default learning configuration disables shell execution and generic filesystem editing. The study panel also uses this plugin for structured fact extraction, cross-material comparison and claim drafting; these modes return previews. DSH runs the model–tool loop, and the host maps successful tool results back to files and editor state. The reported live case used Gemini. The same interface accepts a tool-capable OpenAI-compatible local service at a loopback address.
+
+Figure~\ref{fig:agent} follows the request from a selected passage into the model and tool loop and back to the reader. Table~\ref{tab:tools} lists the evidence returned for each kind of request.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{agent-architecture.pdf}
+\caption{Execution of a single agent turn. DSH exposes the tools available for that request. Obsidian uses the returned reads to display citations and checks a proposed edit against the current file before writing.}
+\label{fig:agent}
+\end{figure}
+\begin{table}[!htbp]
+\caption{Learning tools by request. Receipts identify objects accessed in the current turn.}
+\label{tab:tools}\centering\small
+\begin{tabular}{@{}p{.15\linewidth}p{.36\linewidth}p{.40\linewidth}@{}}
+\toprule
+Request & Representative tool & Result used by the host \\
+\midrule
+Read selection & \texttt{learning\_evidence} & An attachment ID and the text range returned. \\
+Discover & \texttt{learning\_search\_notes} & Candidate IDs and titles. A separate read is required to report a note as inspected. \\
+Trace evidence & \raggedright \texttt{learning\_read\_note}, then \texttt{learning\_read\_basis} & Target version, resolved children and any missing links. \\
+Edit & \raggedright \texttt{learning\_edit\_literature} or \texttt{learning\_update\_note} & A field-level draft edit or a formal change request, each checked against the relevant version. \\
+Resume work & \texttt{learning\_read\_project} & Saved project memory and card references. The card body is read separately. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Discovery, evidence traversal and verification}
+Two questions that sound similar require different operations. “Have I considered something like this?” calls for retrieval. The Smart Connections plugin suggested using local similarity for discovery~\cite{smart}. Here the optional encoder, multilingual-e5-small~\cite{e5}, represents each eligible Literature entry by the reader's words, or by its excerpts when it has no reader text. AI explanations are excluded. Normalized vectors are ranked by dot product. A vault-local SQLite cache stores vectors and change-sensitive pairs already shown. Discovery selects at most one new pair within a shared topic, excluding the same entry and duplicate selections. Manual searches can restrict candidates to the same material or to other materials. Keyword search remains available when the encoder is unavailable. Opening a suggested pair requests a model comparison. A comparison must cite passages from both records within the fields and text ranges actually read. Adopting either record as evidence remains a separate reader action.
+
+“Which entries does this claim cite?” is a link-traversal query with a verifiable answer. The runtime resolves the target from the attached claim or a sufficiently specific reference. The turn instructions name the target ID and current version and require a fresh read even if an undo restored an earlier version: a linked entry can have changed independently. The standard tool sequence opens the claim with \texttt{learning\_read\_note} and follows its saved links with \texttt{learning\_read\_basis}. The version is the SHA-256 digest of the containing Markdown file. A result identifies the parent claim and its version, the linked Literature records read, and any unresolved or remaining links. The runtime can also recognize an equivalent sequence of individual reads if they cover the saved children after the parent was opened. Search hits alone do not satisfy that condition. To verify a quotation against its source, the model requests an original check on a note read. Long sources, note bodies and quotations can be read in pages. The host uses successful calls and their returned ranges to construct clickable receipts. A missing read can trigger a corrective turn. If verification is still incomplete, the interface identifies the gap. This distinction matters when the same question is asked after a card edit (Section V).
+
+\subsection{Draft editing and durable writes}
+The draft interface separates replacement of the reader's reflection from addition of quotations. For a whole attached passage, the model can supply R1 and the host copies the associated string. A partial quotation must match a continuous span of that source. Existing excerpts retain their order and origins. Replacing a long reflection requires reading it through to the end. When a request explicitly asks for both a rewrite and a quotation, the runtime can request a missing field before applying either change. The host checks the draft version and reads the resulting fields back; a concurrent user edit prevents the stale change. Saving the draft is a separate action that creates the Literature entry.
+
+For a formal note change, \texttt{learning\_create\_note} and \texttt{learning\_update\_note} produce a structured request. The model names read targets and supplies the proposed fields. The same host service handles chat and the permanent-claims view. A reader's explicit instruction to save specified content can execute directly. A judgment drafted by the model first goes to a preview.
+
+At application time the journal checks the versions of referenced source files and verifies that each file to be changed still matches its recorded pre-edit contents. It persists a pending operation, applies the edits and reads back the affected files. A retry of the same applied operation ID and request returns its receipt. Undo checks that the target still matches the post-edit contents. If the reader has since changed even a different paragraph in that file, this conservative check can require a new review. Undo restores the target and retains any Literature anchors that other cards may have begun to reference. In the case study the new reading entry was saved separately before the change to the claim. Undoing that change therefore restores the earlier evidence list and leaves the new entry available.
+
+\subsection{Session continuity and memory scope}
+There are three distinct kinds of persistence. A transcript belongs to one conversation. Its DSH session identity includes the conversation and model connection, and the project ID for a project conversation. Current learning agreements are read from a user-editable vault note and supplied to applicable chat turns. The model can propose a new agreement; the reader confirms its addition. Finally, a project has a Markdown memory note with a project UUID and can refer to several permanent claims. Its front matter identifies its type and project, and its body contains the reader’s saved progress or next question. The host checks the previous body before saving an edit. Sessions in that project share the saved memory and card references. A temporary chat retains ordinary note-search access, while project-memory files are excluded from the general catalog.
+
+A direct question about current project memory can be answered by the host from that file. In an open-ended project discussion, \texttt{learning\_read\_project} returns the saved memory and available card IDs, and reading a card retrieves its current contents. A previous verified memory read is kept separately for comparison within that conversation. This permits a new session to resume the reader's question without importing another transcript, while preserving the distinction between a historical answer and a claim that has since changed.
+
+\section{Worked Case: Revisiting a Holdout Score}
+\subsection{From a reading entry to a claim}
+The fixture contains two Chinese teaching adaptations, 24 simulated Literature entries and four permanent cards. Below, passages and reader comments are translated from the released Chinese materials on model selection~\cite{d2l} and dataset splitting~\cite{google}.
+
+Entry B quotes a passage explaining that changing features or hyperparameters after seeing a test score lets the test sample influence model selection. The simulated reader wrote, “I didn't train on the exam questions, but I looked at the score and went back to change my parameters. That way the questions indirectly helped me choose a method.” One block, \texttt{ann-google-03}, keeps this thought and its attributed excerpt. The permanent card links to the block; the excerpt leads back to its source passage. Entry A, from the other material, marks a table used to select network depth as development data. The card adopts both entries and states the reader's judgment: if a holdout score influenced a change, record its use before deciding what further evaluation it can support.
+
+The scripted reader saves C after a passage about duplicate emails, asking whether duplicates crossed the final test boundary. An earlier entry already quotes the very same passage and location. The reader adopts the new entry C in place of B, then undoes this link change. The card returns byte for byte to its initial state. C survives as the twenty-fifth Literature entry. Looking up a shared quotation cannot identify which reflection the reader chose.
+
+\subsection{Question and acceptance rule}
+The repeated question names the card and asks for its two currently adopted entries and references that open them. Two archived runs of \texttt{gemini-3.5-flash-lite} each retained one conversation across three states. Both had tools for reading notes and following evidence links. The revised instructions also supplied the resolved card ID and current version and required fresh reads.
+
+Given the parent ID, deterministic traversal already solves the lookup. The runner calls \texttt{readBasis} on the current catalog, compares the returned IDs with the expected blocks and checks that each entry and original passage can be located. The agent must translate the reader's question into the appropriate reads and return those destinations. For a pass, the archived basis receipt must name the correct parent, cover exactly the two expected children and have no unresolved or unread links. The IDs extracted from the answer must match the same pair. The live checker also rejects proposed writes; the archive retains no separate write-proposal log.
+
+\begin{table}[!htbp]
+\caption{One named claim observed three times. The two right-hand columns report answer verification and recorded tool calls.}
+\label{tab:case}\centering\small
+\begin{tabular}{@{}lclll@{}}
+\toprule
+Card state & Entries & Current links & Initial run & Current-version rule \\
+\midrule
+Initial & 24 & A and B & Pass (2) & Pass (4) \\
+Replace B with C & 25 & A and C & Fail (0) & Pass (4) \\
+Undo replacement & 25 & A and B & Fail (0) & Pass (4) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Observed behavior and a stale-answer control}
+The initial run opened the card and traversed its links once. Its next two turns made zero tool calls. The host withheld verification and asked for the title already in the question. Each turn under the revised rule recorded four calls: one note read, one basis traversal, then two additional note reads. The independent scorer verified one initial answer and all three revised answers (Table~\ref{tab:case}).
+
+Always returning the first pair, A and B, would match the expected answer IDs in two of three states. It would cite retired B after substitution and appear correct again after undo, without a fresh read. A receipt distinguishes this coincidence from verified access. These ordered turns concern one card. Two separately archived preliminary timeouts never completed the sequence. Neither the counts nor the two timeouts estimate a general success rate.
+
+\subsection{Boundary probe: an edit to the cited entry}
+In a separate conversation the script repeated the three states and then edited only B's reflection, inserting a fresh check code. The permanent card, its digest and both links stayed unchanged. This fourth prompt requested both current reflections verbatim.
+
+The agent followed the correct links and quoted edited B with the new code \texttt{45008cdf}. In unchanged A it converted the two double quotation marks surrounding the phrase for “development use” to single quotation marks. The turn therefore had two correct destinations and one of two verbatim reflections. It failed the added exact-text requirement. This fourth observation is scored separately from Table~\ref{tab:case}. The error suggests a small implementation change: when the reader asks for verbatim text, the host could insert the retrieved string directly into the reply.
+
+\subsection{A companion case at the reading margin}
+A second fixture checks what happens \emph{before} an entry becomes evidence. A reader selects a sentence reporting 36 samples in the eastern region and 14 in the western region. The draft already contains a personal thought and a quotation from the previous page. The reader can ask for an explanation, append the selection, replace the thought, or combine these actions. Two variations test what happens if the reader types while waiting or has already saved the same selection.
+
+The released test replays archived Gemini outputs through the same editor for both approaches. One receives the draft, selection and field contract and returns a single JSON proposal. The other can read the selection and propose edits through DSH. A pass requires the expected thought, quotation list and source locations, edit status and a consistent user-visible receipt. Table~\ref{tab:draft} gives the resulting editor states. The four rejected one-shot proposals all resubmitted a previous quotation as a new one without a current source ID. They did not reach the later edit checks.
+\begin{table}[!htbp]
+\caption{One reading draft, six related requests. Outcomes come from replaying archived outputs through the released editor.}
+\label{tab:draft}\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Request or condition & Single JSON proposal & DSH tool sequence \\
+\midrule
+Explain only & Draft unchanged & Draft unchanged \\
+Replace thought only & Thought replaced & Thought replaced \\
+Append quotation only & Source rejected & One quotation added \\
+Explain, replace and append & Source rejected & Both fields updated \\
+Same request during manual edit & Source rejected & Conflict; manual text kept \\
+Append quotation already present & Source rejected & Existing quotation kept; zero added \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The completed one-shot outputs used six model responses in total; the tool-based outputs used 20 responses and 14 tool calls. One combined request initially hit HTTP 429 and was retried. Its incomplete cost is excluded. All six expected outcomes were observed for the tool-based replay, compared with two of six for the single proposal. These conditions reuse one draft. The result shows where field-level checks help in this fixture and what the extra interaction cost.
+
+\subsection{Reproduction}
+Revision \texttt{b5c7877f8dce} pins the implementation and fixtures used for the experiments. Install the frozen dependencies in the root and in \texttt{workbench/} as specified in the public README. From the root, the following commands reproduce the link case, rebuild the independent child-edit state and replay the margin edits:
+\begin{verbatim}
+node scripts/reproduce-case.mjs
+cd workbench
+node --import tsx ../evaluation/learning-simulation/growth-cycle.ts --child-edit
+node --import tsx ../evaluation/learning-simulation/draft-fields.ts
+\end{verbatim}
+The reference environment is Node.js 24.22.3 and pnpm 11.25.0 on Apple Silicon macOS. No credentials are needed for these checks. The fourth archived answer and its two expected strings are in the \texttt{childTextRevision} group of the growth-cycle sample. Each new fixture generates its own check code. These commands rebuild or re-score local evidence. A new live Gemini reply would be a separate observation. The updated release also includes an independent archive scorer. From its repository root, run:
+\begin{verbatim}
+python3 evaluation/report/verify_case.py . --rows
+\end{verbatim}
+
+\section{Limitations, Future Work and Personal Reflection}
+\subsection{What I can judge about learning so far}
+I can now answer a few specific questions with some confidence. If I change the evidence for a card, can the agent find the new entry? If I type another sentence while it is composing an edit, will my words survive? The simulated cases in Section V make those answers open to inspection. I started this project because I wanted to study a few subjects over several years and gradually form judgments of my own. I have used the workbench for too short a time to say whether it helps me do that.
+
+I designed the system and am its only regular user. I know what each button and command does. A step that feels obvious to me may be hard for another reader to find. In the repository I share two entries from my own notes on diffusion models, one about the U-Net used in a denoising diffusion probabilistic model (DDPM) and one about memory use and training stability. Saving an entry today tells me little about what it will be worth. Months from now, a different book may send me back to a note and help me notice a condition I overlooked. For now, the evaluation supports conclusions about repeatable file and tool behavior. I expect to learn about its value for forming judgments by reading with it over time.
+
+\subsection{Two directions I want to explore}
+The first is an agent harness that can gradually adapt to experience. A card file contains my own words, the changes I made, and clues about why I adopted a particular entry. The workbench can already carry an agreement that I have confirmed into later conversations. Suppose I repeatedly restore the original wording after the agent paraphrases an excerpt. Could it show me those edits and ask, “When you ask me to extract a passage, should I keep the source wording by default?” The difficult part is deciding whether one correction met a passing need or reflects a habit worth keeping. So far I have implemented explicit agreements. Inferring a possible rule from repeated corrections remains a research question.
+
+The second direction concerns the experience of reading. A reader, a margin, a chat and a claims view can all work individually and still be awkward to move between. If I highlight a sentence, I may have only ten seconds to jot down a question. Choosing a panel, deciding whether to save an answer and finding my place again can make me lose the thought. The existing interface supports the whole sequence, but some transitions still feel awkward. I want to notice where I stop to look for a button and where I drop an observation because saving it feels like too much work. Those moments can help me decide which interaction deserves attention next.
+
+\subsection{What I take away from the project}
+With my programming background before this course, I would have found it hard to imagine building this tool. Building it also made my understanding of agents more concrete. I used to take a fluent answer as a sign that the model had understood. I remember one small failure particularly well. The model found both notes and still changed a pair of quotation marks as it repeated them. In an explanation the difference might pass unnoticed. For a reader who asked to preserve the original words, the request was only partly fulfilled. Working on a task I care about helped me see where a model can help, where a program should check the result, and which decisions belong to the reader.
+
+I still have a great deal to learn about agents and harnesses, and parts of the workbench are rough. I am glad the course has left me with something I want to keep using. Next I want to read a few books with it. When a new passage sends me back to an old note and changes something I once believed, I would like to retrace that episode. Then I may have an honest answer to the question I started with. At what point did this workbench actually help me?
+
+\begin{thebibliography}{9}
+\bibitem{wiki} A. Karpathy, “LLM Wiki,” 2026. [Online]. Available: \url{https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f}
+\bibitem{zettel} S. Fast, “Introduction to the Zettelkasten method,” 2020. [Online]. Available: \url{https://zettelkasten.de/introduction/}
+\bibitem{dsh} DeepSeek, “DeepSeek Harness,” software repository. [Online]. Available: \url{https://github.com/deepseek-ai/deepseek-harness}
+\bibitem{obs} Obsidian, “Internal links,” Obsidian Help. [Online]. Available: \url{https://obsidian.md/help/links}
+\bibitem{smart} B. Petro, “Smart Connections,” software repository. [Online]. Available: \url{https://github.com/brianpetro/obsidian-smart-connections}
+\bibitem{e5} Intfloat, “Multilingual-E5-small,” model card. [Online]. Available: \url{https://huggingface.co/intfloat/multilingual-e5-small}
+\bibitem{d2l} A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, \emph{Dive into Deep Learning}, Chinese ed., ver. 2.0.0, sec. 4.4. [Online]. Available: \url{https://zh-v2.d2l.ai/chapter_multilayer-perceptrons/underfit-overfit.html}
+\bibitem{google} Google, “Datasets: Dividing the original dataset,” Machine Learning Crash Course. [Online]. Available: \url{https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets}
+\end{thebibliography}
+\end{document}
